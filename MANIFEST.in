@@ -1,0 +1,2 @@
+include README.md LICENSE CONTRIBUTING.md SECURITY.md CHANGELOG.md
+recursive-include src/illi_ai/dashboard *.html *.css *.js

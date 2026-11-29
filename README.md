@@ -1,53 +1,171 @@
-# 🌌 ILLI OS | Robotic Neural HUD v1.2.5
+# ILLI AI — Local Personal Assistant
 
-**ILLI OS** is a high-performance, local-first AI assistant for Windows. Engineered by **Muhammad Farhan**, it features a cinematic **Robotic Neural HUD** designed with a dark, 3D Cyberpunk aesthetic, providing real-time system automation and intelligent interaction without any paid API dependencies.
+**A privacy-conscious, locally hosted personal assistant by Muhammad Farhan.**
 
----
+ILLI combines a web dashboard with a Python/Flask backend for personal productivity, system awareness, knowledge tools, and selected desktop actions.
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/Version-1.2.5-00ffff?style=for-the-badge" alt="Version">
-  <img src="https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge" alt="License">
-  <img src="https://img.shields.io/badge/Platform-Windows-00ffff?style=for-the-badge&logo=windows" alt="Platform">
-</div>
+<p align="center">
+  <strong>Local-first · Python · Flask · JavaScript · OpenCV</strong>
+</p>
 
-## 👨‍💻 About the Creator
-**Muhammad Farhan** is a Senior AI Architect and Software Engineer specializing in local-first, privacy-centric automation tools. With a deep background in system-level integration and human-computer interaction, Farhan's mission with ILLI OS is to prove that high-end AI assistants don't need cloud APIs to be powerful. He focuses on bridging the gap between cinematic HUD aesthetics and raw machine performance.
+## Overview
 
-## 🛡️ Ghost-Protocol Architecture
-ILLI OS is designed with a **Privacy-First** mindset. Unlike other assistants, it requires:
-- **No Cloud APIs**: All logic stays on your machine.
-- **Zero Subscription Fees**: Totally free and open-source.
-- **Offline Capabilities**: Voice commands and system controls work without an internet connection.
+ILLI is designed to run on your own computer. Its dashboard provides a single place to interact with supported assistant features while the Python backend handles local data and system integrations.
 
-## 🚀 Features (No-API Required)
+### Capabilities
 
-- **Neural Core**: Immersive High-Performance Tkinter HUD with a rotating 3D particle sphere.
-- **Voice Command Center**: Offline Speech Recognition with **Adaptive Voice Training**.
-- **OS Command Center**: Deep hardware integration for process and file management.
-- **Tactical Biometrics**: Real-time CPU, RAM, and Network energy bars with **Hex-Grid HUD**.
-- **Ghost Comms**: Native WhatsApp and Email automation.
+| Area | What is included |
+|---|---|
+| Dashboard | Browser-based control panel and live status |
+| Assistant chat | Command and intent handling through the local backend |
+| Productivity | Tasks, habits, goals, notes, and focus timer |
+| System monitor | CPU, memory, disk, battery, and process information (when supported) |
+| Vision | Optional webcam-based face detection using OpenCV |
+| Media | Supported operating-system media controls |
+| Personal memory | Local JSON-backed preferences and notes |
+| Islamic tools | Prayer-time panel, reminders, and knowledge content |
+| Knowledge | Local PDF text extraction and searchable knowledge indexes |
 
-## 🛠️ Tech Stack
-- **Frontend**: Python Tkinter (Local Native GUI)
-- **Backend**: Python 3.x
-- **System**: psutil, subprocess, os
-- **Voice**: speech_recognition, pyttsx3
+> **Feature availability:** Some capabilities depend on your operating system, permissions, installed optional packages, camera hardware, and network availability. Prayer-time retrieval can use the AlAdhan online service; offline fallback times are placeholders and should not be treated as accurate prayer times.
 
-## 🔧 Installation
+## Screenshots
 
-### 📦 Option 1: Standard Installation (Recommended)
-The most efficient way to install the stable build is via PyPI:
-```bash
-pip install illi-ai-professional
+Add current screenshots to `docs/screenshots/` and link them here when ready. No placeholder screenshots are presented as real product captures.
+
+## Requirements
+
+- Windows, macOS, or Linux
+- Python 3.10 or newer recommended
+- pip
+- Optional: a working webcam for Vision
+- Optional: OS-specific media-control support
+
+## Quick start
+
+### Install from PyPI
+
+After the 1.0.0 release is published:
+
+```bat
+python -m pip install illi-ai-assistant
+illi
 ```
 
-### Developer Setup
+Then open **http://127.0.0.1:5000**.
+
+### Windows (PowerShell or Git Bash)
+
 ```bash
-git clone https://github.com/Farhanillahiclass/illi-ai-assistant.git
+cd Illi_System
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-streamlit run ILLI_AI_PROFESSIONAL_FINAL.py
+python app.py
 ```
 
+Then open **http://127.0.0.1:5000** in your browser.
+
+If using Windows Command Prompt, activate with:
+
+```bat
+.venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+cd Illi_System
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py
+```
+
+## Optional: repair OpenCV on Windows
+
+If OpenCV fails to import, close applications using the camera and run:
+
+```bash
+python -m pip install --force-reinstall "numpy<2" "opencv-python>=4.8,<4.10"
+```
+
+Then restart ILLI.
+
+## Local data and privacy
+
+- Runtime data is stored in the local `memory/` and `data/` folders.
+- Personal chat history, health entries, notes, and uploaded documents are intentionally excluded from this public source package.
+- Do not commit personal records, API keys, credentials, private documents, or local environment folders.
+- The dashboard uses externally hosted font/icon assets when an internet connection is available.
+- The Flask server is configured to bind to `127.0.0.1`; do not expose it to a public network without adding authentication and a security review.
+
+## Project structure
+
+```text
+Illi_System/
+├── app.py
+├── main.py
+├── config/
+│   └── settings.json
+├── core/
+│   └── illi_core.py
+├── dashboard/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+├── modules/
+│   ├── islamic_tools.py
+│   ├── system_monitor.py
+│   └── task_manager.py
+├── memory/
+│   ├── founder.json
+│   ├── knowledge/
+│   └── training/
+├── scripts/
+└── requirements.txt
+```
+
+## Training data
+
+The included intent/FAQ dataset is a lightweight local intent and response resource, not a foundation-model fine-tune.
+
+```bash
+python scripts/train_illi.py
+```
+
+This regenerates the local training index. Review dataset contents and licensing before adding external material.
+
+## API
+
+The Flask backend exposes local endpoints for dashboard data and supported actions. See the route definitions in `app.py` for the current implementation. The API is intended for local use and is not an authenticated public service.
+
+## Known limitations
+
+- ILLI is not a general-purpose, ChatGPT-equivalent language model.
+- Some commands rely on operating-system-specific integrations.
+- Webcam features require a compatible camera and user permission.
+- Prayer times require a configured city and a reliable source; fallback values are illustrative only.
+- No claim of guaranteed accuracy, uninterrupted operation, or production-grade security is made.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include:
+1. A clear description of the problem or proposed change.
+2. Steps to reproduce bugs.
+3. Operating system and Python version.
+4. Relevant logs with personal information and secrets removed.
+
+## Author
+
+**Muhammad Farhan**
+
+- [GitHub](https://github.com/Farhanillahiclass)
+- [LinkedIn](https://www.linkedin.com/in/muhammadfarhanmrs)
+- [YouTube](https://www.youtube.com/@FarhanMRSDeveloper)
+- [MRS](https://mrsplatform.tech)
+
 ---
-**Made with 🧪 Muhammad Farhan**
+
+*Built with a local-first mindset.*

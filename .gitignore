@@ -1,21 +1,35 @@
-# Build and Dist
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 dist/
 build/
 *.egg-info/
-__pycache__/
-illi_ai/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
 
-# Secrets & Builder Scripts (The Clutter)
-PUBLISH_*.py
-BUILD_*.py
-QUICK_*.py
-setup_*.py
-test_*.py
-*.cmd
-*.bat
-*.whl
-*.tar.gz
-
-# Keep only the master controller and main app
-!ILLI_PRO_MASTER.cmd
-!ILLI_AI_PROFESSIONAL_FINAL.py
+# Local runtime and personal data
+memory/chat_history.json
+memory/health.json
+memory/habits.json
+memory/goals.json
+memory/notes.json
+memory/tasks.json
+memory/settings.json
+memory/user_memory.json
+memory/books/
+memory/knowledge/books_index.json
+memory/knowledge/books_trained_index.json
+memory/training/trained_index.json
+data/*
+!data/.gitkeep

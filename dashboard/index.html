@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Illi v3 — Personal AI Assistant</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-icon"><i class="fas fa-robot"></i></div>
+        <div class="brand-text"><h1>Illi</h1><span>by Muhammad Farhan</span></div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-group">
+        <span class="nav-label">Main</span>
+        <a href="#" class="nav-link active" data-page="home"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+        <a href="#" class="nav-link" data-page="chat"><i class="fas fa-comments"></i><span>Chat with Illi</span></a>
+        <a href="#" class="nav-link" data-page="tasks"><i class="fas fa-check-double"></i><span>Tasks</span><span class="badge" id="task-badge">0</span></a>
+        <a href="#" class="nav-link" data-page="habits"><i class="fas fa-fire"></i><span>Habits</span></a>
+        <a href="#" class="nav-link" data-page="goals"><i class="fas fa-bullseye"></i><span>Goals</span></a>
+        <a href="#" class="nav-link" data-page="study"><i class="fas fa-graduation-cap"></i><span>Study</span></a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Control</span>
+        <a href="#" class="nav-link" data-page="media"><i class="fas fa-play-circle"></i><span>Media</span></a>
+        <a href="#" class="nav-link" data-page="system"><i class="fas fa-server"></i><span>System</span></a>
+        <a href="#" class="nav-link" data-page="vision"><i class="fas fa-eye"></i><span>Vision</span></a>
+        <a href="#" class="nav-link" data-page="apps"><i class="fas fa-th"></i><span>Apps</span></a>
+        <a href="#" class="nav-link" data-page="research"><i class="fas fa-microscope"></i><span>Research</span></a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Personal</span>
+        <a href="#" class="nav-link" data-page="health"><i class="fas fa-heartbeat"></i><span>Health</span></a>
+        <a href="#" class="nav-link" data-page="memory"><i class="fas fa-brain"></i><span>Memory</span></a>
+        <a href="#" class="nav-link" data-page="notes"><i class="fas fa-sticky-note"></i><span>Notes</span></a>
+        <a href="#" class="nav-link" data-page="islamic"><i class="fas fa-mosque"></i><span>Islamic</span></a>
+        <a href="#" class="nav-link" data-page="knowledge"><i class="fas fa-book-quran"></i><span>Knowledge</span></a>
+        <a href="#" class="nav-link" data-page="briefing"><i class="fas fa-sun"></i><span>Briefing</span></a>
+      </div>
+      <div class="nav-group">
+        <a href="#" class="nav-link" data-page="founder"><i class="fas fa-user-astronaut"></i><span>Founder</span></a>
+        <a href="#" class="nav-link" data-page="settings"><i class="fas fa-sliders-h"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="status-pill"><span class="pulse"></span><span>System Online</span></div>
+      <p class="quote">“Indeed, with hardship comes ease.”</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="greeting-block">
+          <h2 id="greeting">Assalam o Alaikum</h2>
+          <p id="datetime">Loading...</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="cmd-box">
+          <i class="fas fa-terminal"></i>
+          <input type="text" id="cmdInput" placeholder="Command: add task study, play youtube nasheed, salah, water...">
+          <button id="cmdSend" class="cmd-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <button class="icon-btn" id="voiceBtn" title="Voice (browser mic)"><i class="fas fa-microphone"></i></button>
+        <button class="icon-btn" id="refreshBtn" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+        <div class="avatar">MF</div>
+      </div>
+    </header>
+    <div id="cmdReply" class="cmd-reply" style="display:none"></div>
+
+    <div class="content">
+      
+      
+      <section class="page" id="page-apps">
+        <div class="page-head"><h2>Apps & WhatsApp</h2></div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-header"><h3>Open App</h3></div>
+          <div class="panel-body">
+            <div class="add-form">
+              <input type="text" id="appNameInput" placeholder="chrome, notepad, whatsapp, code, spotify...">
+              <button class="btn-primary" id="appOpenBtn">Open</button>
+            </div>
+            <div id="app-open-status" class="action-feedback"></div>
+            <p style="font-size:12px;color:var(--text3);margin-top:8px">Chat: "open chrome" · "open notepad" · "open whatsapp"</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-header"><h3>WhatsApp Message</h3></div>
+          <div class="panel-body">
+            <div class="add-form">
+              <input type="text" id="waPhone" placeholder="Phone with country code e.g. 923001234567">
+              <input type="text" id="waText" placeholder="Message text">
+              <button class="btn-primary" id="waSendBtn">Open WhatsApp</button>
+            </div>
+            <div id="wa-status" class="action-feedback"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h3>Running Processes (sample)</h3>
+            <button class="btn-sm" id="refreshAppsBtn">Refresh</button>
+          </div>
+          <div class="panel-body" id="running-apps"><div class="loading">Click Refresh</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-research">
+        <div class="page-head"><h2>Deep Research</h2></div>
+        <div class="panel">
+          <div class="panel-body">
+            <div class="add-form">
+              <input type="text" id="researchTopic" placeholder="Research topic e.g. transformer neural networks" style="flex:1">
+              <button class="btn-primary" id="researchBtn">Research</button>
+            </div>
+            <p style="font-size:12px;color:var(--text3);margin:8px 0">Chat: "research quantum computing" — Wikipedia + related + Scholar/arXiv links. Report Notes mein save.</p>
+            <div id="research-out" style="margin-top:12px;white-space:pre-wrap;font-size:13px;line-height:1.5;color:var(--text2)"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="page" id="page-chat">
+        <div class="page-head"><h2>Chat with Illi</h2>
+          <button class="btn-ghost" id="clearChatBtn">Clear</button>
+        </div>
+        <div class="panel">
+          <div class="panel-body">
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-row">
+              <button class="icon-btn" id="chatVoiceBtn" title="Voice"><i class="fas fa-microphone"></i></button>
+              <input type="text" id="chatInput" placeholder="Illi se baat karein... (Roman Urdu / English)" style="flex:1">
+              <button class="btn-primary" id="chatSendBtn"><i class="fas fa-paper-plane"></i> Send</button>
+            </div>
+            <p style="font-size:12px;color:var(--text3);margin-top:10px">Examples: Assalam o Alaikum · kaise ho · salah · add task gym · play youtube nasheed · hadith mercy · madad</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <!-- 3D Hero -->
+        <div class="hero-3d">
+          <canvas id="sphere3d"></canvas>
+          <div class="hero-overlay">
+            <div class="hero-badge">ILLI OS</div>
+            <h2 class="hero-title">Neural Core Online</h2>
+            <p class="hero-sub">Fully local • Privacy-first • Created by Muhammad Farhan</p>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-check-circle"></i></div><div><div class="stat-value" id="stat-completed">0</div><div class="stat-label">Tasks Done</div></div></div>
+          <div class="stat-card"><div class="stat-icon green"><i class="fas fa-fire"></i></div><div><div class="stat-value" id="stat-streak">0</div><div class="stat-label">Best Streak</div></div></div>
+          <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-tint"></i></div><div><div class="stat-value" id="stat-water">0</div><div class="stat-label">Water Glasses</div></div></div>
+          <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-pray"></i></div><div><div class="stat-value" id="stat-salah">—</div><div class="stat-label">Next Salah</div></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3><i class="fas fa-list-check"></i> Priority Tasks</h3><button class="text-btn" data-page="tasks">View All</button></div>
+            <div class="panel-body" id="home-tasks"><div class="loading">Loading...</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3><i class="fas fa-mosque"></i> Salah Times</h3><span class="city-tag" id="salah-city">Karachi</span></div>
+            <div class="panel-body">
+              <div class="salah-row" id="salah-times"></div>
+              <div class="next-salah"><i class="fas fa-moon"></i><span id="next-salah-text">Loading...</span></div>
+              <div class="reminder-box" id="daily-reminder"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <div class="panel-header"><h3><i class="fas fa-chart-area"></i> System Health</h3><span class="live-tag"><span class="pulse small"></span> Live</span></div>
+            <div class="panel-body">
+              <div class="meter"><div class="meter-label"><i class="fas fa-microchip"></i> CPU <span id="cpu-val">--%</span></div><div class="meter-bar"><div class="fill" id="cpu-bar" style="width:0%"></div></div></div>
+              <div class="meter"><div class="meter-label"><i class="fas fa-memory"></i> RAM <span id="ram-val">--%</span></div><div class="meter-bar"><div class="fill" id="ram-bar" style="width:0%"></div></div></div>
+              <div class="meter"><div class="meter-label"><i class="fas fa-hdd"></i> Disk <span id="disk-val">--%</span></div><div class="meter-bar"><div class="fill" id="disk-bar" style="width:0%"></div></div></div>
+              <div class="meter"><div class="meter-label"><i class="fas fa-battery-three-quarters"></i> Battery <span id="bat-val">--%</span></div><div class="meter-bar"><div class="fill green" id="bat-bar" style="width:0%"></div></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+            <div class="panel-body">
+              <div class="actions-grid">
+                <button class="action" data-action="water"><i class="fas fa-tint"></i> + Water</button>
+                <button class="action" data-action="workout"><i class="fas fa-dumbbell"></i> Workout</button>
+                <button class="action" data-action="focus"><i class="fas fa-play"></i> Focus</button>
+                <button class="action" data-action="play_pause"><i class="fas fa-music"></i> Play/Pause</button>
+              </div>
+              <div id="action-feedback" class="action-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="page" id="page-tasks">
+        <div class="page-head"><h2>Tasks</h2><button class="btn-primary" id="addTaskBtn"><i class="fas fa-plus"></i> Add Task</button></div>
+        <div class="add-form" id="addTaskForm" style="display:none">
+          <input type="text" id="newTaskTitle" placeholder="Task title...">
+          <select id="newTaskPriority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option><option value="habit">Habit</option></select>
+          <button class="btn-primary" id="saveTaskBtn">Save</button>
+          <button class="btn-ghost" id="cancelTaskBtn">Cancel</button>
+        </div>
+        <div class="panel"><div class="panel-body" id="tasks-list"><div class="loading">Loading...</div></div></div>
+      </section>
+
+      <!-- HABITS -->
+      <section class="page" id="page-habits">
+        <div class="page-head"><h2>Habits</h2><button class="btn-primary" id="addHabitBtn"><i class="fas fa-plus"></i> Add Habit</button></div>
+        <div class="add-form" id="addHabitForm" style="display:none">
+          <input type="text" id="newHabitName" placeholder="Habit name...">
+          <button class="btn-primary" id="saveHabitBtn">Save</button>
+          <button class="btn-ghost" id="cancelHabitBtn">Cancel</button>
+        </div>
+        <div class="panel"><div class="panel-body" id="habits-list"><div class="loading">Loading...</div></div></div>
+      </section>
+
+      <!-- GOALS -->
+      <section class="page" id="page-goals">
+        <div class="page-head"><h2>Goals</h2><button class="btn-primary" id="addGoalBtn"><i class="fas fa-plus"></i> Add Goal</button></div>
+        <div class="add-form" id="addGoalForm" style="display:none">
+          <input type="text" id="newGoalTitle" placeholder="Goal title...">
+          <button class="btn-primary" id="saveGoalBtn">Save</button>
+          <button class="btn-ghost" id="cancelGoalBtn">Cancel</button>
+        </div>
+        <div class="panel"><div class="panel-body" id="goals-list"><div class="loading">Loading...</div></div></div>
+      </section>
+
+      <!-- STUDY -->
+      <section class="page" id="page-study">
+        <div class="page-head"><h2>Study Mode</h2></div>
+        <div class="panel"><div class="panel-body">
+          <div class="pomodoro">
+            <div class="pomo-time" id="pomo-display">25:00</div>
+            <div class="pomo-btns">
+              <button class="btn-primary" id="pomo-start">Start</button>
+              <button class="btn-ghost" id="pomo-reset">Reset</button>
+            </div>
+            <p class="pomo-hint">25-minute focus. Stay consistent, InshaAllah.</p>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- MEDIA -->
+      <section class="page" id="page-media">
+        <div class="page-head"><h2>Media & YouTube</h2></div>
+        <div class="panel"><div class="panel-body">
+          <h4 style="margin-bottom:12px;font-size:14px;color:var(--text2)">System Media</h4>
+          <div class="actions-grid" style="max-width:420px;margin:0 auto 20px">
+            <button class="action" data-media="play_pause"><i class="fas fa-play"></i> Play / Pause</button>
+            <button class="action" data-media="next"><i class="fas fa-forward"></i> Next</button>
+            <button class="action" data-media="prev"><i class="fas fa-backward"></i> Previous</button>
+            <button class="action" data-media="volume_up"><i class="fas fa-volume-up"></i> Vol +</button>
+            <button class="action" data-media="volume_down"><i class="fas fa-volume-down"></i> Vol −</button>
+            <button class="action" data-media="mute"><i class="fas fa-volume-mute"></i> Mute</button>
+          </div>
+          <h4 style="margin-bottom:12px;font-size:14px;color:var(--text2)">YouTube</h4>
+          <div class="add-form" style="display:flex;max-width:480px;margin:0 auto 12px">
+            <input type="text" id="ytQuery" placeholder="Search YouTube (e.g. nasheed, lecture)..." style="flex:1">
+            <button class="btn-primary" id="ytOpenBtn"><i class="fab fa-youtube"></i> Open</button>
+          </div>
+          <div class="actions-grid" style="max-width:420px;margin:0 auto">
+            <button class="action" data-yt="play_pause"><i class="fas fa-play"></i> YT Play/Pause</button>
+            <button class="action" data-yt="next"><i class="fas fa-forward"></i> YT Next</button>
+            <button class="action" data-yt="volume_up"><i class="fas fa-volume-up"></i> YT Vol +</button>
+            <button class="action" data-yt="mute"><i class="fas fa-volume-mute"></i> YT Mute</button>
+          </div>
+          <p style="text-align:center;margin-top:16px;color:var(--text2);font-size:13px">Open → browser search. Play/Next use OS media keys (focus YouTube tab).</p>
+          <div id="media-feedback" class="action-feedback" style="text-align:center"></div>
+        </div></div>
+      </section>
+
+      <!-- SYSTEM -->
+      <section class="page" id="page-system">
+        <div class="page-head"><h2>System Monitor</h2></div>
+        <div class="panel"><div class="panel-body" id="sys-detail"><div class="loading">Loading...</div></div></div>
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-header"><h3><i class="fas fa-microchip"></i> Top Processes</h3></div>
+          <div class="panel-body" id="proc-list"><div class="loading">Loading...</div></div>
+        </div>
+      </section>
+
+      <!-- VISION -->
+            <section class="page" id="page-vision">
+        <div class="page-head"><h2>Vision — Motion & Faces</h2></div>
+        <div class="panel"><div class="panel-body">
+          <p style="color:var(--text2);margin-bottom:14px;font-size:13px">
+            Real motion detection (frame difference model) + optional face count.
+            Install: <code>pip install opencv-python</code> (not headless). Camera permission required.
+          </p>
+          <div class="actions-grid" style="max-width:480px;margin-bottom:16px">
+            <button class="btn-primary" id="motionStartBtn"><i class="fas fa-play"></i> Start Motion Detect</button>
+            <button class="btn-ghost" id="motionStopBtn"><i class="fas fa-stop"></i> Stop</button>
+            <button class="btn-primary" id="visionSnapBtn"><i class="fas fa-camera"></i> Face Snapshot</button>
+          </div>
+          <div class="sys-detail" id="vision-live">
+            <div class="row"><span class="label">Status</span><span class="val" id="v-running">Stopped</span></div>
+            <div class="row"><span class="label">Motion</span><span class="val" id="v-motion">—</span></div>
+            <div class="row"><span class="label">Faces</span><span class="val" id="v-faces">—</span></div>
+            <div class="row"><span class="label">Events</span><span class="val" id="v-events">0</span></div>
+            <div class="row"><span class="label">Last</span><span class="val" id="v-last">—</span></div>
+          </div>
+          <div id="vision-result" style="margin-top:16px"></div>
+          <hr style="border-color:var(--border);margin:18px 0">
+          <h4 style="margin-bottom:10px;color:var(--text2)">Browser Camera (no OpenCV needed)</h4>
+          <video id="camPreview" autoplay playsinline muted style="width:100%;max-width:480px;border-radius:12px;background:#000;display:none"></video>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn-primary" id="browserCamStart"><i class="fas fa-video"></i> Start Browser Cam</button>
+            <button class="btn-ghost" id="browserCamStop">Stop Cam</button>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- HEALTH -->
+      <section class="page" id="page-health">
+        <div class="page-head"><h2>Health & Diet</h2></div>
+        <div class="health-grid" id="health-cards"></div>
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-header"><h3>Log Macros</h3></div>
+          <div class="panel-body">
+            <div class="add-form" style="display:flex">
+              <input type="number" id="log-cal" placeholder="Calories" style="width:100px">
+              <input type="number" id="log-protein" placeholder="Protein g" style="width:100px">
+              <input type="number" id="log-sleep" placeholder="Sleep hrs" step="0.5" style="width:100px">
+              <button class="btn-primary" id="saveHealthBtn">Save</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORY -->
+      <section class="page" id="page-memory">
+        <div class="page-head"><h2>Memory Bank</h2></div>
+        <div class="panel"><div class="panel-body">
+          <div class="memory-form">
+            <label>Your Name</label><input type="text" id="mem-name">
+            <label>City</label><input type="text" id="mem-city">
+            <label>Occupation</label><input type="text" id="mem-occupation">
+            <label>Notes (one per line)</label><textarea id="mem-notes" rows="4"></textarea>
+            <button class="btn-primary" id="save-memory">Save Memory</button>
+            <div id="mem-feedback" class="action-feedback"></div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="page" id="page-notes">
+        <div class="page-head"><h2>Quick Notes</h2></div>
+        <div class="add-form" style="display:flex">
+          <input type="text" id="note-text" placeholder="Write a note..." style="flex:1">
+          <button class="btn-primary" id="saveNoteBtn">Save</button>
+        </div>
+        <div class="panel"><div class="panel-body" id="notes-list"><div class="loading">Loading...</div></div></div>
+      </section>
+
+      <!-- ISLAMIC -->
+      <section class="page" id="page-islamic">
+        <div class="page-head"><h2>Islamic Tools</h2></div>
+        <div class="panel"><div class="panel-body">
+          <div class="salah-row" id="islamic-salah"></div>
+          <div class="next-salah" style="margin-top:16px"><i class="fas fa-moon"></i><span id="islamic-next">Loading...</span></div>
+          <div class="reminder-box" id="islamic-reminder" style="margin-top:14px"></div>
+          <button class="btn-primary" id="randomHadithBtn" style="margin-top:14px"><i class="fas fa-random"></i> Random Hadith / Ayat</button>
+          <div id="random-hadith-box" class="reminder-box" style="margin-top:12px;display:none"></div>
+        </div></div>
+      </section>
+
+      <!-- KNOWLEDGE -->
+      <section class="page" id="page-knowledge">
+        <div class="page-head"><h2>Islamic Knowledge & Books</h2></div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-header"><h3><i class="fas fa-search"></i> Search Hadith / Quran / Uploaded Books</h3></div>
+          <div class="panel-body">
+            <div class="add-form" style="display:flex">
+              <input type="text" id="knowledgeQuery" placeholder="Search: intention, salah, mercy, knowledge..." style="flex:1">
+              <button class="btn-primary" id="knowledgeSearchBtn">Search</button>
+            </div>
+            <div id="knowledge-results" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-header"><h3><i class="fas fa-file-pdf"></i> Upload PDF Book to Memory</h3></div>
+          <div class="panel-body">
+            <p style="color:var(--text2);font-size:13px;margin-bottom:12px">Islamic books / notes PDF upload karo — text extract ho kar local memory mein save hoga. Phir search aur commands se use hoga.</p>
+            <div class="add-form" style="display:flex;flex-wrap:wrap">
+              <input type="text" id="bookTitle" placeholder="Book title (optional)" style="min-width:160px">
+              <input type="file" id="bookFile" accept=".pdf" style="color:var(--text2);font-size:12px">
+              <button class="btn-primary" id="bookUploadBtn"><i class="fas fa-upload"></i> Upload & Index</button>
+            </div>
+            <div id="book-upload-status" class="action-feedback"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h3><i class="fas fa-books"></i> Books in Memory</h3>
+            <button class="btn-sm" id="trainBooksBtn"><i class="fas fa-brain"></i> Train on Books</button>
+          </div>
+          <div class="panel-body" id="books-list"><div class="loading">Loading...</div></div>
+          <p style="font-size:12px;color:var(--text3);padding:0 16px 12px">Multiple PDFs upload karo → Train on Books → Chat mein topic poochho. Example: book ke keywords.</p>
+        </div>
+      </section>
+
+      <!-- BRIEFING -->
+      <section class="page" id="page-briefing">
+        <div class="page-head"><h2>Daily Briefing</h2></div>
+        <div class="panel"><div class="panel-body" id="briefing-content"><div class="loading">Loading...</div></div></div>
+      </section>
+
+      <!-- FOUNDER -->
+      <section class="page" id="page-founder">
+        <div class="page-head"><h2>Founder</h2></div>
+        <div class="panel">
+          <div class="panel-body" id="founder-content">
+            <div class="loading">Loading founder profile...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-head"><h2>Settings</h2></div>
+        <div class="panel"><div class="panel-body">
+          <div class="memory-form">
+            <label>City (for Salah)</label><input type="text" id="set-city" value="Lahore">
+            <label>Water Goal (glasses)</label><input type="number" id="set-water" value="8">
+            <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+            <div id="set-feedback" class="action-feedback"></div>
+          </div>
+          <hr style="border-color:var(--border);margin:20px 0">
+          <p style="color:var(--text2);font-size:13px;line-height:1.7">
+            <strong>Illi v3.0</strong><br>
+            Created by Muhammad Farhan<br>
+            Fully local • Privacy-first<br>
+            Backend: Flask • Real-time monitoring • Local JSON storage
+          </p>
+        </div></div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
