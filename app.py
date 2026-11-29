@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Illi v3.0 — Complete Local Personal AI Assistant
+ILLI AI v1.2.6 — Local Personal Assistant
 Created by Muhammad Farhan
 
 All major features implemented for local use.
@@ -503,7 +503,7 @@ def api_status():
     mem = load_json(F_MEMORY)
     tasks = load_json(F_TASKS, [])
     return jsonify({
-        "name": "Illi", "version": "1.2.6", "creator": "Muhammad Farhan",
+        "name": "ILLI AI", "version": "1.2.6", "creator": "Muhammad Farhan",
         "status": "online", "mode": "fully local",
         "user_name": mem.get("user_name") or "Farhan",
         "greeting": greeting(),
@@ -1733,7 +1733,7 @@ def api_research():
 
 if __name__ == "__main__":
     print("=" * 58)
-    print("  Illi v3.0 — Complete Local AI Assistant")
+    print("  ILLI AI v1.2.6 — Local Personal Assistant")
     print("  Created by Muhammad Farhan")
     print("=" * 58)
     print(f"  psutil  : {'OK' if HAS_PSUTIL else 'missing (pip install psutil)'}")

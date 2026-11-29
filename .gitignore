@@ -6,6 +6,7 @@ __pycache__/
 *$py.class
 .pytest_cache/
 .testenv/
+RUN_ALL_TESTS.report.txt
 .mypy_cache/
 .ruff_cache/
 .coverage

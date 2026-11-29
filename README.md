@@ -35,21 +35,34 @@ No screenshots are included because verified application captures are not availa
 ## Requirements
 
 - Windows, macOS, or Linux
-- Python 3.10 or newer recommended
+- Python 3.10, 3.11, or 3.12
 - pip
 - Optional: a working webcam for Vision
 - Optional: OS-specific media-control support
 
 ## Quick start
 
-### Install from the source checkout
+### Install from PyPI
+
+```bat
+python -m pip install illi-ai-professional
+illi-ai
+```
+
+The `illi-ai` command starts ILLI and opens the local dashboard at **http://127.0.0.1:5000**.
+
+To run directly as a Python module:
+
+```bat
+python -m illi_ai
+```
+
+### Install from a source checkout
 
 ```bat
 python -m pip install .
-illi
+illi-ai
 ```
-
-The `illi` command starts the dashboard. Open **http://127.0.0.1:5000**.
 
 ### Windows
 
@@ -83,7 +96,17 @@ python app.py
 
 ### Tests
 
-Run `run_tests.bat` on Windows, or run `python -m pytest -q` after installing the development test dependency.
+Run `RUN_ALL_TESTS.bat` on Windows. For a manual test run, install the test extra with `python -m pip install -e ".[test]"`, then run `python -m pytest -q`.
+
+### Windows Desktop shortcut
+
+After installing ILLI, run the following from the same Python environment:
+
+```bat
+illi-ai --setup-shortcut
+```
+
+This creates or repairs the **ILLI AI** shortcut on your Windows Desktop and uses the bundled ILLI icon. Remove only the shortcut with `illi-ai --remove-shortcut`. Reinstall or repair it with `illi-ai --repair-shortcut`.
 
 ## Optional: repair OpenCV on Windows
 
@@ -97,11 +120,12 @@ Then restart ILLI.
 
 ## Local data and privacy
 
-- Runtime data is stored in the local `memory/` and `data/` folders.
+- Installed runtime data is stored in `~/.illi` (on Windows, `%USERPROFILE%\.illi`); source-checkout data is stored in the project `memory/` and `data/` folders.
 - Personal chat history, health entries, notes, and uploaded documents are intentionally excluded from this public source package.
 - Do not commit personal records, API keys, credentials, private documents, or local environment folders.
 - The dashboard uses externally hosted font/icon assets when an internet connection is available.
 - The Flask server is configured to bind to `127.0.0.1`; do not expose it to a public network without adding authentication and a security review.
+- `pip uninstall illi-ai-professional` leaves ILLI's user data untouched. Remove the Desktop shortcut separately before uninstalling if you no longer want it.
 
 ## Project structure
 
@@ -145,6 +169,8 @@ The Flask backend exposes local endpoints for dashboard data and supported actio
 - Webcam features require a compatible camera and user permission.
 - Prayer times require a configured city and a reliable source; fallback values are illustrative only.
 - No claim of guaranteed accuracy, uninterrupted operation, or production-grade security is made.
+- Desktop shortcut creation is Windows-only and uses Windows PowerShell; the dashboard itself is available cross-platform.
+- Shutdown and restart API requests are confirmation-gated but do not execute system power actions.
 
 ## Contributing
 
