@@ -46,6 +46,7 @@ except ImportError:
         HAS_PYPDF = False
 
 PACKAGE_DIR = Path(__file__).resolve().parent
+RESOURCE_DIR = PACKAGE_DIR / "resources"
 BASE = Path(os.environ.get("ILLI_HOME", Path.home() / ".illi")).expanduser()
 MEMORY = BASE / "memory"
 DATA = BASE / "data"
@@ -833,6 +834,7 @@ def api_chat_clear():
 # ══════════════════════════════════════════════
 
 F_TRAINED = MEMORY / "training" / "trained_index.json"
+F_TRAINED_RESOURCE = RESOURCE_DIR / "trained_index.json"
 _trained_cache = None
 
 def load_trained():
@@ -842,7 +844,7 @@ def load_trained():
     if F_TRAINED.exists():
         _trained_cache = load_json(F_TRAINED, {})
     else:
-        _trained_cache = {}
+        _trained_cache = load_json(F_TRAINED_RESOURCE, {})
     return _trained_cache
 
 def _tok(s):
@@ -1168,7 +1170,7 @@ F_ISLAMIC = KNOWLEDGE_DIR / "islamic_base.json"
 F_BOOKS_INDEX = KNOWLEDGE_DIR / "books_index.json"
 
 def load_islamic_knowledge():
-    return load_json(F_ISLAMIC, [])
+    return load_json(F_ISLAMIC, load_json(RESOURCE_DIR / "islamic_base.json", []))
 
 def load_books_index():
     return load_json(F_BOOKS_INDEX, [])
@@ -1424,7 +1426,7 @@ def api_briefing():
 # ── Founder ──────────────────────────────────
 @app.route("/api/founder")
 def api_founder():
-    data = load_json(MEMORY / "founder.json", {
+    data = load_json(MEMORY / "founder.json", load_json(RESOURCE_DIR / "founder.json", {
         "name": "Muhammad Farhan",
         "title": "AI & Machine Learning Student | Co-Founder at MRS | N8n Automation | Python & Data Science Enthusiast",
         "roles": ["Co-Founder at MRS", "N8n Automation Enthusiast", "AI & Machine Learning Student"], "location": "Lahore, Punjab, Pakistan",
@@ -1436,7 +1438,7 @@ def api_founder():
         "focus": ["LLMs", "AI Agents", "RAG", "Deep Learning", "FastAPI", "n8n Automation"],
         "projects": ["ILLI AI Assistant", "Galaxy Classification (SDSS)", "Exoplanet Detection", "Quantum Star Simulation"],
         "quote": "Building AI that creates real-world impact through intelligent software, automation, and open-source innovation."
-    })
+    }))
     return jsonify(data)
 
 # ── Settings ─────────────────────────────────

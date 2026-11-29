@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1,
+    "type": "hadith",
+    "source": "Sahih al-Bukhari",
+    "topic": "Intention",
+    "text_ar": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+    "text_en": "Actions are but by intention, and every man shall have only that which he intended.",
+    "text_ur": "اعمال کا دارومدار نیتوں پر ہے، اور ہر شخص کو وہی ملے گا جس کی اس نے نیت کی۔",
+    "tags": [
+      "niyyah",
+      "intention",
+      "actions"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "hadith",
+    "source": "Sahih Muslim",
+    "topic": "Brotherhood",
+    "text_ar": "",
+    "text_en": "None of you truly believes until he loves for his brother what he loves for himself.",
+    "text_ur": "تم میں سے کوئی اس وقت تک مومن نہیں ہو سکتا جب تک وہ اپنے بھائی کے لیے وہی پسند نہ کرے جو اپنے لیے پسند کرتا ہے۔",
+    "tags": [
+      "iman",
+      "brotherhood",
+      "love"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "hadith",
+    "source": "Sahih al-Bukhari",
+    "topic": "Speech",
+    "text_en": "Whoever believes in Allah and the Last Day should speak good or remain silent.",
+    "text_ur": "جو اللہ اور آخرت پر ایمان رکھتا ہو اسے چاہیے کہ اچھی بات کرے یا خاموش رہے۔",
+    "tags": [
+      "speech",
+      "silence",
+      "akhlaq"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "hadith",
+    "source": "Sunan al-Tirmidhi",
+    "topic": "Character",
+    "text_en": "The most complete of the believers in faith are those with the best character.",
+    "text_ur": "ایمان میں سب سے کامل مومن وہ ہیں جن کے اخلاق سب سے اچھے ہیں۔",
+    "tags": [
+      "akhlaq",
+      "character",
+      "iman"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "hadith",
+    "source": "Sahih Muslim",
+    "topic": "Mercy",
+    "text_en": "The merciful are shown mercy by the Most Merciful. Be merciful to those on earth, and the One in the heavens will be merciful to you.",
+    "text_ur": "رحم کرنے والوں پر رحمان رحم فرماتا ہے۔ زمین والوں پر رحم کرو، آسمان والا تم پر رحم کرے گا۔",
+    "tags": [
+      "mercy",
+      "rahmah",
+      "compassion"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "hadith",
+    "source": "Sahih al-Bukhari",
+    "topic": "Knowledge",
+    "text_en": "When Allah wishes good for someone, He bestows upon him understanding of the religion.",
+    "text_ur": "جب اللہ کسی کے ساتھ بھلائی کا ارادہ کرتا ہے تو اسے دین کی سمجھ عطا فرماتا ہے۔",
+    "tags": [
+      "knowledge",
+      "ilm",
+      "deen"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "hadith",
+    "source": "Sunan Ibn Majah",
+    "topic": "Knowledge",
+    "text_en": "Seeking knowledge is an obligation upon every Muslim.",
+    "text_ur": "علم حاصل کرنا ہر مسلمان پر فرض ہے۔",
+    "tags": [
+      "knowledge",
+      "ilm",
+      "obligation"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "quran",
+    "source": "Quran 2:286",
+    "topic": "Ease",
+    "text_en": "Allah does not burden a soul beyond that it can bear.",
+    "text_ur": "اللہ کسی جان کو اس کی طاقت سے زیادہ تکلیف نہیں دیتا۔",
+    "tags": [
+      "ease",
+      "sabr",
+      "tawakkul"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "quran",
+    "source": "Quran 94:5-6",
+    "topic": "Ease after hardship",
+    "text_en": "So truly with hardship comes ease. Truly with hardship comes ease.",
+    "text_ur": "پس یقیناً تنگی کے ساتھ آسانی ہے۔ یقیناً تنگی کے ساتھ آسانی ہے۔",
+    "tags": [
+      "ease",
+      "hardship",
+      "hope"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "quran",
+    "source": "Quran 13:28",
+    "topic": "Dhikr",
+    "text_en": "Verily, in the remembrance of Allah do hearts find rest.",
+    "text_ur": "آگاہ رہو! اللہ کے ذکر سے ہی دلوں کو اطمینان ملتا ہے۔",
+    "tags": [
+      "dhikr",
+      "heart",
+      "peace"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "hadith",
+    "source": "Sahih al-Bukhari",
+    "topic": "Salah",
+    "text_en": "The first matter that the slave will be brought to account for on the Day of Judgment is the prayer.",
+    "text_ur": "قیامت کے دن بندے سے سب سے پہلے نماز کا حساب لیا جائے گا۔",
+    "tags": [
+      "salah",
+      "prayer",
+      "accountability"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "hadith",
+    "source": "Sahih Muslim",
+    "topic": "Parents",
+    "text_en": "Paradise lies at the feet of mothers.",
+    "text_ur": "جنت ماؤں کے قدموں کے نیچے ہے۔",
+    "tags": [
+      "parents",
+      "mother",
+      "jannah"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "hadith",
+    "source": "Sunan Abu Dawud",
+    "topic": "Anger",
+    "text_en": "The strong is not the one who overcomes people by his strength, but the strong is the one who controls himself while in anger.",
+    "text_ur": "طاقتور وہ نہیں جو کشتی میں دوسروں کو پچھاڑ دے، بلکہ طاقتور وہ ہے جو غصے میں اپنے آپ پر قابو رکھے۔",
+    "tags": [
+      "anger",
+      "self-control",
+      "strength"
+    ]
+  },
+  {
+    "id": 14,
+    "type": "hadith",
+    "source": "Sahih al-Bukhari",
+    "topic": "Honesty",
+    "text_en": "Truthfulness leads to righteousness, and righteousness leads to Paradise.",
+    "text_ur": "سچائی نیکی کی طرف لے جاتی ہے، اور نیکی جنت کی طرف۔",
+    "tags": [
+      "truth",
+      "honesty",
+      "jannah"
+    ]
+  },
+  {
+    "id": 15,
+    "type": "hadith",
+    "source": "Sahih Muslim",
+    "topic": "Smiling",
+    "text_en": "Your smiling in the face of your brother is charity.",
+    "text_ur": "اپنے بھائی کے چہرے پر مسکانا صدقہ ہے۔",
+    "tags": [
+      "charity",
+      "smile",
+      "akhlaq"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "quran",
+    "source": "Quran 49:13",
+    "topic": "Equality",
+    "text_en": "The most noble of you in the sight of Allah is the most righteous of you.",
+    "text_ur": "اللہ کے نزدیک تم میں سب سے زیادہ عزت والا وہ ہے جو سب سے زیادہ پرہیزگار ہے۔",
+    "tags": [
+      "taqwa",
+      "equality",
+      "nobility"
+    ]
+  },
+  {
+    "id": 17,
+    "type": "hadith",
+    "source": "Sahih al-Bukhari",
+    "topic": "Cleanliness",
+    "text_en": "Cleanliness is half of faith.",
+    "text_ur": "صفائی ایمان کا آدھا حصہ ہے۔",
+    "tags": [
+      "cleanliness",
+      "iman",
+      "taharah"
+    ]
+  },
+  {
+    "id": 18,
+    "type": "hadith",
+    "source": "Sunan al-Tirmidhi",
+    "topic": "Dua",
+    "text_en": "Du'a is the essence of worship.",
+    "text_ur": "دعا عبادت کا مغز ہے۔",
+    "tags": [
+      "dua",
+      "worship",
+      "ibadah"
+    ]
+  },
+  {
+    "id": 19,
+    "type": "quran",
+    "source": "Quran 2:152",
+    "topic": "Dhikr",
+    "text_en": "So remember Me; I will remember you.",
+    "text_ur": "پس تم مجھے یاد کرو، میں تمہیں یاد رکھوں گا۔",
+    "tags": [
+      "dhikr",
+      "remembrance"
+    ]
+  },
+  {
+    "id": 20,
+    "type": "hadith",
+    "source": "Sahih Muslim",
+    "topic": "Gratitude",
+    "text_en": "He who does not thank the people has not thanked Allah.",
+    "text_ur": "جو لوگوں کا شکر ادا نہیں کرتا، اس نے اللہ کا شکر ادا نہیں کیا۔",
+    "tags": [
+      "shukr",
+      "gratitude"
+    ]
+  }
+]

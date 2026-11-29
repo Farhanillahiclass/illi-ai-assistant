@@ -4,7 +4,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from illi_ai.app import app
+from illi_ai.app import app, load_trained
 
 
 def test_dashboard_and_status():
@@ -33,3 +33,14 @@ def test_task_validation_and_crud():
 
     deleted = client.delete(f"/api/tasks/{task['id']}")
     assert deleted.status_code == 200
+
+
+def test_bundled_application_resources():
+    client = app.test_client()
+
+    knowledge = client.get("/api/knowledge").get_json()
+    founder = client.get("/api/founder").get_json()
+
+    assert knowledge["count"] > 0
+    assert founder["name"] == "Muhammad Farhan"
+    assert load_trained()["inverted"]

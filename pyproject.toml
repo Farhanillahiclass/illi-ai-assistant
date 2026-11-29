@@ -51,4 +51,4 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-illi_ai = ["dashboard/*.html", "dashboard/*.css", "dashboard/*.js"]
+illi_ai = ["dashboard/*.html", "dashboard/*.css", "dashboard/*.js", "resources/*.json"]
