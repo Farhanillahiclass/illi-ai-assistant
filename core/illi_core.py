@@ -15,9 +15,9 @@ MEMORY_DIR = BASE_DIR / "memory"
 
 class IlliCore:
     def __init__(self):
-        self.name = "Illi"
+        self.name = "ILLI AI"
         self.creator = "Muhammad Farhan"
-        self.version = "1.1.0"
+        self.version = "1.2.6"
         self.memory = {}
         self.load_memory()
         print(f"[Illi] Core v{self.version} initialized")

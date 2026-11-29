@@ -1,194 +1,190 @@
-# ILLI AI — Local Personal Assistant
+# ILLI AI 1.2.6
 
-**A privacy-conscious, locally hosted personal assistant by Muhammad Farhan.**
+**A local-first personal assistant with a web dashboard, productivity tools, system monitoring, and optional desktop integrations.**
 
-ILLI combines a web dashboard with a Python/Flask backend for personal productivity, system awareness, knowledge tools, and selected desktop actions.
+ILLI AI runs on your computer and provides a browser-based interface for selected personal productivity and system tools. Its command and FAQ handling uses bundled local intent/response data; ILLI is **not** a ChatGPT-equivalent foundation model.
 
-<p align="center">
-  <strong>Local-first · Python · Flask · JavaScript · OpenCV</strong>
-</p>
+[![PyPI version](https://img.shields.io/pypi/v/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
+[![Python versions](https://img.shields.io/pypi/pyversions/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/1.2.6/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Overview
+## What ILLI AI does
 
-ILLI is designed to run on your own computer. Its dashboard provides a single place to interact with supported assistant features while the Python backend handles local data and system integrations.
+The Python/Flask application serves a dashboard on your own computer. It stores the web application's notes, preferences, tasks, and other runtime data locally, and provides supported integrations with your operating system and selected online services.
 
-### Capabilities
+## Features
 
-| Area | What is included |
-|---|---|
-| Dashboard | Browser-based control panel and live status |
-| Assistant chat | Command and intent handling through the local backend |
-| Productivity | Tasks, habits, goals, notes, and focus timer |
-| System monitor | CPU, memory, disk, battery, and process information (when supported) |
-| Vision | Optional webcam-based face detection using OpenCV |
-| Media | Supported operating-system media controls |
-| Personal memory | Local JSON-backed preferences and notes |
-| Islamic tools | Prayer-time panel, reminders, and knowledge content |
-| Knowledge | Local PDF text extraction and searchable knowledge indexes |
+- **Dashboard and assistant:** Local dashboard with bundled intent and FAQ command handling.
+- **Productivity:** Tasks, habits, goals, notes, health entries, and a focus timer.
+- **System information:** CPU, memory, disk, battery, and process information where supported.
+- **Knowledge:** Built-in knowledge resources, PDF text extraction, and local search indexes.
+- **Islamic tools:** Knowledge content, reminders, and prayer-time lookup.
+- **Optional integrations:** Camera/vision and operating-system media or application controls where supported.
 
-> **Feature availability:** Some capabilities depend on your operating system, permissions, installed optional packages, camera hardware, and network availability. Prayer-time retrieval can use the AlAdhan online service; offline fallback times are placeholders and should not be treated as accurate prayer times.
+Feature availability depends on the operating system, permissions, installed dependencies, hardware, and network access. The included intent/FAQ data is not a foundation-model training set.
 
 ## Screenshots
 
-No screenshots are included because verified application captures are not available in this repository.
+No screenshots are included because verified application captures are not currently available in the repository.
 
-## Requirements
+## Technology
 
-- Windows, macOS, or Linux
 - Python 3.10, 3.11, or 3.12
-- pip
-- Optional: a working webcam for Vision
-- Optional: OS-specific media-control support
+- Flask web server
+- HTML, CSS, and JavaScript dashboard
+- psutil, OpenCV, NumPy, and pypdf integrations
+- JSON-backed local application data
 
-## Quick start
+## Supported platforms
 
-### Install from PyPI
+The web dashboard and Python package support Windows, macOS, and Linux with **Python 3.10, 3.11, or 3.12**. Windows Desktop shortcut management is Windows-only and uses Windows PowerShell.
 
-```bat
+## Install from PyPI
+
+```console
 python -m pip install illi-ai-professional
 illi-ai
 ```
 
-The `illi-ai` command starts ILLI and opens the local dashboard at **http://127.0.0.1:5000**.
+The command starts the local server and opens the dashboard at <http://127.0.0.1:5000>. To start the package as a Python module instead:
 
-To run directly as a Python module:
-
-```bat
+```console
 python -m illi_ai
 ```
 
-### Install from a source checkout
+If the `illi-ai` command is not found, make sure you installed the package into the Python environment whose `Scripts` (Windows) or `bin` (macOS/Linux) directory is on your `PATH`. You can also launch it with `python -m illi_ai`.
 
-```bat
+## Windows Desktop shortcut
+
+Run these commands from the same Python environment where ILLI AI is installed:
+
+```console
+illi-ai --setup-shortcut
+illi-ai --repair-shortcut
+illi-ai --remove-shortcut
+```
+
+Setup creates or replaces the **ILLI AI** shortcut on your Desktop and uses the icon bundled with the package. Repair recreates that shortcut. Removal deletes only the shortcut; it does not remove ILLI's user data. There is currently no separate Windows installer.
+
+## Run from source
+
+```console
+git clone https://github.com/Farhanillahiclass/illi-ai-assistant.git
+cd illi-ai-assistant
+python -m venv .venv
+```
+
+Activate the environment if desired:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```console
+# Windows Command Prompt
+.venv\Scripts\activate.bat
+
+# macOS or Linux
+source .venv/bin/activate
+```
+
+Install the checkout and launch the same package entry point used after a PyPI install:
+
+```console
+python -m pip install --upgrade pip
 python -m pip install .
 illi-ai
 ```
 
-### Windows
+For development and tests, install the test extra:
 
-```bash
-cd illi-ai-assistant
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python app.py
+```console
+python -m pip install -e ".[test]"
 ```
 
-Alternatively, run `run_illi.bat` from File Explorer or Command Prompt. It creates a virtual environment and installs the runtime dependencies if needed.
+The repository also retains `python main.py` as a small terminal overview using the `core/` and `modules/` helpers. It is separate from the Flask dashboard; use `illi-ai` or `python -m illi_ai` to run the supported web application.
 
-For PowerShell, activate the environment with:
+## Tests
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### macOS / Linux
-
-```bash
-cd illi-ai-assistant
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python app.py
-```
-
-### Tests
-
-Run `RUN_ALL_TESTS.bat` on Windows. For a manual test run, install the test extra with `python -m pip install -e ".[test]"`, then run `python -m pytest -q`.
-
-### Windows Desktop shortcut
-
-After installing ILLI, run the following from the same Python environment:
+On Windows, run the complete local release checks from Command Prompt:
 
 ```bat
-illi-ai --setup-shortcut
+RUN_ALL_TESTS.bat
 ```
 
-This creates or repairs the **ILLI AI** shortcut on your Windows Desktop and uses the bundled ILLI icon. Remove only the shortcut with `illi-ai --remove-shortcut`. Reinstall or repair it with `illi-ai --repair-shortcut`.
+This runs syntax checks, tests, builds and validates the wheel and source distribution, then installs and smoke-tests both distributions in temporary environments. It also checks the Windows shortcut lifecycle when run on Windows.
 
-## Optional: repair OpenCV on Windows
+For a focused test run after installing the test extra:
 
-If OpenCV fails to import, close applications using the camera and run:
-
-```bash
-python -m pip install --force-reinstall "numpy<2" "opencv-python>=4.8,<4.10"
+```console
+python -m pytest -q
 ```
-
-Then restart ILLI.
-
-## Local data and privacy
-
-- Installed runtime data is stored in `~/.illi` (on Windows, `%USERPROFILE%\.illi`); source-checkout data is stored in the project `memory/` and `data/` folders.
-- Personal chat history, health entries, notes, and uploaded documents are intentionally excluded from this public source package.
-- Do not commit personal records, API keys, credentials, private documents, or local environment folders.
-- The dashboard uses externally hosted font/icon assets when an internet connection is available.
-- The Flask server is configured to bind to `127.0.0.1`; do not expose it to a public network without adding authentication and a security review.
-- `pip uninstall illi-ai-professional` leaves ILLI's user data untouched. Remove the Desktop shortcut separately before uninstalling if you no longer want it.
 
 ## Project structure
 
 ```text
 illi-ai-assistant/
-├── app.py                      # Source-checkout Flask entry point
-├── main.py                     # Command-line overview
-├── config/settings.json        # Default application settings
-├── core/illi_core.py           # Core assistant
-├── dashboard/                  # Dashboard assets for source checkout
-├── modules/                    # Tasks, system monitoring, Islamic tools
+├── app.py                       # Source-checkout Flask entry point
+├── main.py                      # Terminal overview using core/ and modules/
+├── core/                        # Core helper for the terminal overview
+├── modules/                     # System, task, and Islamic-tool helpers
+├── dashboard/                   # Dashboard assets for source-checkout app.py
 ├── memory/
-│   ├── founder.json            # Public author profile
-│   ├── knowledge/              # Built-in knowledge resources
-│   └── training/               # Intent and FAQ dataset
-├── scripts/                    # User-facing utility scripts
-├── src/illi_ai/                # Installable package and bundled dashboard
-├── tests/
-├── pyproject.toml
-└── requirements.txt
+│   ├── founder.json             # Public author profile
+│   ├── knowledge/               # Built-in knowledge content
+│   └── training/                # Intent/FAQ source data
+├── scripts/                     # Training and local test runner
+├── src/illi_ai/                 # Installable package, CLI, and bundled assets
+├── tests/                       # API and Windows shortcut tests
+├── pyproject.toml               # Package metadata and entry points
+├── requirements.txt             # Runtime dependencies for source checkout
+└── RUN_ALL_TESTS.bat            # Windows local release-test command
 ```
 
-## Training data
+## Privacy and local data
 
-The included intent/FAQ dataset is a lightweight local intent and response resource, not a foundation-model fine-tune.
+- The Flask application stores runtime data under `~/.illi` (Windows: `%USERPROFILE%\.illi`). Set `ILLI_HOME` to choose another data directory.
+- ILLI does not require an AI API key. Optional online features can contact external services; for example, prayer-time lookup and research can send the requested city or search query to those services.
+- Dashboard fonts and icons are loaded from external font/CDN hosts when the dashboard is opened with network access.
+- Uploaded PDF content and generated indexes are stored in the local ILLI data directory.
+- Data files are not encrypted by ILLI. Protect your operating-system account and local disk, and do not put private runtime data in the public repository.
+- Uninstalling the Python package does not delete the `~/.illi` data directory. Remove the Desktop shortcut separately if you no longer need it.
 
-```bash
-python scripts/train_illi.py
-```
+## Security considerations
 
-This regenerates the local training index. Review dataset contents and licensing before adding external material.
-
-## API
-
-The Flask backend exposes local endpoints for dashboard data and supported actions. See the route definitions in `app.py` for the current implementation. The API is intended for local use and is not an authenticated public service.
+The Flask dashboard and API are **local and unauthenticated**. The server binds to `127.0.0.1` by default; do not expose it to a public or shared network without adding and reviewing appropriate authentication and security controls. Do not store credentials or sensitive documents in the repository. See [SECURITY.md](SECURITY.md) for reporting guidance.
 
 ## Known limitations
 
-- ILLI is not a general-purpose, ChatGPT-equivalent language model.
-- Some commands rely on operating-system-specific integrations.
-- Webcam features require a compatible camera and user permission.
-- Prayer times require a configured city and a reliable source; fallback values are illustrative only.
-- No claim of guaranteed accuracy, uninterrupted operation, or production-grade security is made.
-- Desktop shortcut creation is Windows-only and uses Windows PowerShell; the dashboard itself is available cross-platform.
-- Shutdown and restart API requests are confirmation-gated but do not execute system power actions.
+- Supported Python versions are 3.10, 3.11, and 3.12.
+- The dashboard is local and currently unauthenticated.
+- Shutdown and restart requests do not execute actual system power actions.
+- No separate Windows installer is currently available.
+- Optional features may require OS permissions, compatible hardware, or network access.
+- Prayer-time fallback values are illustrative only and must not be relied on as accurate prayer times.
+- ILLI's bundled command/FAQ handling is not a general-purpose large language model.
+
+## Troubleshooting
+
+- **`illi-ai` is not recognized:** Install into the active environment and ensure its scripts directory is on `PATH`, or run `python -m illi_ai`.
+- **Port 5000 is already in use:** Stop the other service using that port before starting ILLI.
+- **Camera or system data is unavailable:** Check OS permissions, hardware availability, and the relevant dependency installation.
+- **Online prayer or research information is unavailable:** Check network access. Offline prayer-time fallback values are illustrative, not authoritative.
+- **A feature behaves differently on your OS:** Some desktop integrations are platform-specific; include your OS and Python version in a bug report.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please include:
-1. A clear description of the problem or proposed change.
-2. Steps to reproduce bugs.
-3. Operating system and Python version.
-4. Relevant logs with personal information and secrets removed.
+Contributions and issue reports are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a change. Please include reproduction steps and your OS/Python versions, and remove personal data or secrets from logs.
 
-## Author
+## License
 
-**Muhammad Farhan**
+ILLI AI is distributed under the [MIT License](LICENSE).
 
-- [GitHub](https://github.com/Farhanillahiclass)
-- [LinkedIn](https://www.linkedin.com/in/muhammadfarhanmrs)
-- [YouTube](https://www.youtube.com/@FarhanMRSDeveloper)
-- [MRS](https://mrsplatform.tech)
+## Author and links
 
----
-
-*Built with a local-first mindset.*
+- **Author:** Muhammad Farhan
+- **GitHub:** <https://github.com/Farhanillahiclass>
+- **Repository:** <https://github.com/Farhanillahiclass/illi-ai-assistant>
+- **PyPI:** <https://pypi.org/project/illi-ai-professional/1.2.6/>
+- **LinkedIn:** <https://www.linkedin.com/in/muhammadfarhanmrs>
