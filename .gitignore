@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.testenv/
 .mypy_cache/
 .ruff_cache/
 .coverage
@@ -12,6 +13,10 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+*.log
+*.sqlite
+*.sqlite3
+*.db
 .env
 .env.*
 !.env.example
@@ -19,6 +24,8 @@ build/
 Thumbs.db
 
 # Local runtime and personal data
+memory/*.json
+!memory/founder.json
 memory/chat_history.json
 memory/health.json
 memory/habits.json

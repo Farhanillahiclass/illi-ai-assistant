@@ -30,7 +30,7 @@ ILLI is designed to run on your own computer. Its dashboard provides a single pl
 
 ## Screenshots
 
-Add current screenshots to `docs/screenshots/` and link them here when ready. No placeholder screenshots are presented as real product captures.
+No screenshots are included because verified application captures are not available in this repository.
 
 ## Requirements
 
@@ -42,46 +42,48 @@ Add current screenshots to `docs/screenshots/` and link them here when ready. No
 
 ## Quick start
 
-### Install from PyPI
-
-After the 1.0.0 release is published:
+### Install from the source checkout
 
 ```bat
-python -m pip install illi-ai-professional
+python -m pip install .
 illi
 ```
 
-Then open **http://127.0.0.1:5000**.
+The `illi` command starts the dashboard. Open **http://127.0.0.1:5000**.
 
-### Windows (PowerShell or Git Bash)
+### Windows
 
 ```bash
-cd Illi_System
+cd illi-ai-assistant
 python -m venv .venv
-source .venv/Scripts/activate
+.venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Then open **http://127.0.0.1:5000** in your browser.
+Alternatively, run `run_illi.bat` from File Explorer or Command Prompt. It creates a virtual environment and installs the runtime dependencies if needed.
 
-If using Windows Command Prompt, activate with:
+For PowerShell, activate the environment with:
 
-```bat
-.venv\Scripts\activate
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
 ### macOS / Linux
 
 ```bash
-cd Illi_System
+cd illi-ai-assistant
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python app.py
 ```
+
+### Tests
+
+Run `run_tests.bat` on Windows, or run `python -m pytest -q` after installing the development test dependency.
 
 ## Optional: repair OpenCV on Windows
 
@@ -104,26 +106,21 @@ Then restart ILLI.
 ## Project structure
 
 ```text
-Illi_System/
-├── app.py
-├── main.py
-├── config/
-│   └── settings.json
-├── core/
-│   └── illi_core.py
-├── dashboard/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── modules/
-│   ├── islamic_tools.py
-│   ├── system_monitor.py
-│   └── task_manager.py
+illi-ai-assistant/
+├── app.py                      # Source-checkout Flask entry point
+├── main.py                     # Command-line overview
+├── config/settings.json        # Default application settings
+├── core/illi_core.py           # Core assistant
+├── dashboard/                  # Dashboard assets for source checkout
+├── modules/                    # Tasks, system monitoring, Islamic tools
 ├── memory/
-│   ├── founder.json
-│   ├── knowledge/
-│   └── training/
-├── scripts/
+│   ├── founder.json            # Public author profile
+│   ├── knowledge/              # Built-in knowledge resources
+│   └── training/               # Intent and FAQ dataset
+├── scripts/                    # User-facing utility scripts
+├── src/illi_ai/                # Installable package and bundled dashboard
+├── tests/
+├── pyproject.toml
 └── requirements.txt
 ```
 
