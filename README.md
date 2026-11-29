@@ -47,7 +47,7 @@ Add current screenshots to `docs/screenshots/` and link them here when ready. No
 After the 1.0.0 release is published:
 
 ```bat
-python -m pip install illi-ai-assistant
+python -m pip install illi-ai-professional
 illi
 ```
 

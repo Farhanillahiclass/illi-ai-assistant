@@ -505,7 +505,7 @@ def api_status():
     mem = load_json(F_MEMORY)
     tasks = load_json(F_TASKS, [])
     return jsonify({
-        "name": "Illi", "version": "3.0.0", "creator": "Muhammad Farhan",
+        "name": "Illi", "version": "1.2.6", "creator": "Muhammad Farhan",
         "status": "online", "mode": "fully local",
         "user_name": mem.get("user_name") or "Farhan",
         "greeting": greeting(),

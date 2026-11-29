@@ -3,8 +3,8 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "illi-ai-assistant"
-version = "1.0.0"
+name = "illi-ai-professional"
+version = "1.2.6"
 description = "ILLI — a local-first personal assistant dashboard for productivity and system tools."
 readme = "README.md"
 requires-python = ">=3.10"
