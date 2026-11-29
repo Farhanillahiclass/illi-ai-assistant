@@ -62,6 +62,7 @@ def create_shortcut() -> Path:
     desktop = _desktop_directory()
     icon = Path(__file__).resolve().parent / "resources" / "illi.ico"
     interpreter = Path(sys.executable).resolve()
+    arguments = "" if getattr(sys, "frozen", False) else "-m illi_ai"
     if not icon.is_file():
         raise FileNotFoundError(f"The packaged ILLI AI icon is missing: {icon}")
     if not interpreter.is_file():
@@ -74,6 +75,7 @@ def create_shortcut() -> Path:
             "ILLI_SHORTCUT_PATH": str(shortcut),
             "ILLI_SHORTCUT_ICON": str(icon),
             "ILLI_SHORTCUT_TARGET": str(interpreter),
+            "ILLI_SHORTCUT_ARGUMENTS": arguments,
             "ILLI_SHORTCUT_WORKING_DIRECTORY": str(Path.home()),
         }
     )
@@ -82,7 +84,7 @@ $ErrorActionPreference = 'Stop'
 $shell = New-Object -ComObject WScript.Shell
 $link = $shell.CreateShortcut($env:ILLI_SHORTCUT_PATH)
 $link.TargetPath = $env:ILLI_SHORTCUT_TARGET
-$link.Arguments = '-m illi_ai'
+$link.Arguments = $env:ILLI_SHORTCUT_ARGUMENTS
 $link.WorkingDirectory = $env:ILLI_SHORTCUT_WORKING_DIRECTORY
 $link.IconLocation = '"' + $env:ILLI_SHORTCUT_ICON + '",0'
 $link.Description = 'ILLI AI personal assistant'

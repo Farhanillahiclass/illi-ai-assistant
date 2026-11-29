@@ -64,7 +64,22 @@ illi-ai --repair-shortcut
 illi-ai --remove-shortcut
 ```
 
-Setup creates or replaces the **ILLI AI** shortcut on your Desktop and uses the icon bundled with the package. Repair recreates that shortcut. Removal deletes only the shortcut; it does not remove ILLI's user data. There is currently no separate Windows installer.
+Setup creates or replaces the **ILLI AI** shortcut on your Desktop and uses the icon bundled with the package. Repair recreates that shortcut. Removal deletes only the shortcut; it does not remove ILLI's user data.
+
+### Standalone Windows installer
+
+A Windows setup executable has been built and tested locally, but has **not** been published. The current [GitHub Releases page](https://github.com/Farhanillahiclass/illi-ai-assistant/releases) contains the older v1.2.5 release and no installer binary. Do not treat the local build as a public download.
+
+The installer is intended for **64-bit Windows 10 and 11** and bundles the Python runtime and application dependencies, so Python does not need to be installed separately. It offers an install location, a Start Menu shortcut, an optional Desktop shortcut, and an option to launch ILLI after setup. Uninstall through **Settings → Apps → Installed apps**; the installer does not remove ILLI's user data under `%USERPROFILE%\.illi`.
+
+The installer is an additional distribution method; it does not replace or change the PyPI package. It was validated on Windows 11 x64; Windows 10 is the intended minimum but was not available for local testing. The PyPI method requires a supported Python installation and remains:
+
+```console
+python -m pip install illi-ai-professional
+illi-ai
+```
+
+To build and test the installer locally, install Inno Setup 6 or 7, then run `BUILD_AND_TEST_WINDOWS_INSTALLER.bat` from the repository root. The script uses an isolated build environment and writes `dist\installer\ILLI-AI-Setup-1.2.6.exe`. Set `ISCC_PATH` if `ISCC.exe` is not discoverable. The build/test process requires network access to install build dependencies and validate the published PyPI package. Windows installer integration checks require port 5000 to be available; they use temporary Start Menu and Desktop locations rather than changing the current user's shortcuts. See [installer release notes](installer/RELEASE_NOTES.md) for the local validation summary.
 
 ## Run from source
 
@@ -134,12 +149,14 @@ illi-ai-assistant/
 │   ├── founder.json             # Public author profile
 │   ├── knowledge/               # Built-in knowledge content
 │   └── training/                # Intent/FAQ source data
-├── scripts/                     # Training and local test runner
+├── scripts/                     # Training, test, and installer build scripts
+├── installer/                   # Inno Setup definition and installer release notes
 ├── src/illi_ai/                 # Installable package, CLI, and bundled assets
 ├── tests/                       # API and Windows shortcut tests
 ├── pyproject.toml               # Package metadata and entry points
 ├── requirements.txt             # Runtime dependencies for source checkout
-└── RUN_ALL_TESTS.bat            # Windows local release-test command
+├── RUN_ALL_TESTS.bat            # Windows local release-test command
+└── BUILD_AND_TEST_WINDOWS_INSTALLER.bat  # Build and test Windows installer
 ```
 
 ## Privacy and local data
@@ -160,7 +177,8 @@ The Flask dashboard and API are **local and unauthenticated**. The server binds 
 - Supported Python versions are 3.10, 3.11, and 3.12.
 - The dashboard is local and currently unauthenticated.
 - Shutdown and restart requests do not execute actual system power actions.
-- No separate Windows installer is currently available.
+- The tested Windows installer is unsigned and has not yet been published; the setup executable can be built locally as described above.
+- Windows 10 compatibility is targeted but was not locally exercised; the installer was tested on Windows 11 x64.
 - Optional features may require OS permissions, compatible hardware, or network access.
 - Prayer-time fallback values are illustrative only and must not be relied on as accurate prayer times.
 - ILLI's bundled command/FAQ handling is not a general-purpose large language model.

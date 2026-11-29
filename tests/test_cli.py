@@ -18,8 +18,15 @@ from illi_ai import cli
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows shortcut integration test")
-def test_shortcut_setup_repair_and_removal(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("frozen", "expected_arguments"),
+    [(False, "-m illi_ai"), (True, "")],
+)
+def test_shortcut_setup_repair_and_removal(
+    tmp_path, monkeypatch, frozen, expected_arguments
+):
     monkeypatch.setattr(cli, "_desktop_directory", lambda: tmp_path)
+    monkeypatch.setattr(cli.sys, "frozen", frozen, raising=False)
     shortcut = tmp_path / "ILLI AI.lnk"
     sentinel = tmp_path / "keep-user-file.txt"
     sentinel.write_text("keep", encoding="utf-8")
@@ -55,7 +62,7 @@ def test_shortcut_setup_repair_and_removal(tmp_path, monkeypatch):
     target, arguments, icon = result.stdout.splitlines()
 
     assert os.path.samefile(target, sys.executable)
-    assert arguments == "-m illi_ai"
+    assert arguments == expected_arguments
     assert "illi.ico" in icon
 
     assert cli.remove_shortcut() is True

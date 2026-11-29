@@ -41,6 +41,9 @@ test = [
   "build>=1,<2",
   "twine>=5,<8",
 ]
+installer = [
+  "pyinstaller>=6.10,<7",
+]
 
 [project.urls]
 Homepage = "https://github.com/Farhanillahiclass/illi-ai-assistant"
