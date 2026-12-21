@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Farhanillahiclass/illi-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Farhanillahiclass/illi-ai-assistant/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Farhanillahiclass/illi-ai-assistant)](https://github.com/Farhanillahiclass/illi-ai-assistant/releases)
-[![PyPI](https://img.shields.io/pypi/v/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
+[![PyPI version](https://img.shields.io/pypi/v/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
 [![Python](https://img.shields.io/pypi/pyversions/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -183,13 +183,10 @@ python -m twine check dist/*
 
 ## Community
 
-- [Bug reports](.github/ISSUE_TEMPLATE/bug_report.yml)
-- [Feature requests](.github/ISSUE_TEMPLATE/feature_request.yml)
-- [Installation problems](.github/ISSUE_TEMPLATE/installation_problem.yml)
-- [Contributing guide](CONTRIBUTING.md)
-- [Support](.github/SUPPORT.md)
-
-GitHub Issues are for actionable bugs and scoped feature proposals. GitHub Discussions are not currently enabled; open-ended questions or ideas can be proposed in Discussions after repository owners enable that setting.
+- **[GitHub Discussions](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions)** are for questions, ideas, suggestions, feedback, and community conversations. Start with [General](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/general), ask for help in [Questions & Help](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/questions-help), share proposals in [Ideas & Feature Requests](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/ideas-feature-requests), post demos in [Show and Tell](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/show-and-tell), join [Development](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/development), or visit the [welcome discussion](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/1).
+- **[GitHub Issues](https://github.com/Farhanillahiclass/illi-ai-assistant/issues)** are for reproducible bugs, installation problems, and actionable feature requests. Use the [bug report](https://github.com/Farhanillahiclass/illi-ai-assistant/issues) or [feature request](https://github.com/Farhanillahiclass/illi-ai-assistant/issues) entry point.
+- **[Pull Requests](https://github.com/Farhanillahiclass/illi-ai-assistant/pulls)** are for code contributions, documentation, tests, and other improvements.
+- Read the [Contributing guide](https://github.com/Farhanillahiclass/illi-ai-assistant/blob/main/CONTRIBUTING.md) and [Support guide](https://github.com/Farhanillahiclass/illi-ai-assistant/blob/main/.github/SUPPORT.md) before opening a request.
 
 ## Roadmap
 
