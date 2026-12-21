@@ -1,0 +1,1153 @@
+{
+  "name": "illi_local_train_v1",
+  "description": "Open-style intent + FAQ dataset for Illi local assistant (not a copy of proprietary corpora). Inspired by open assistant task formats.",
+  "license_note": "Original curated content for personal use with Illi.",
+  "intents": [
+    {
+      "intent": "greeting",
+      "examples": [
+        "hi",
+        "hello",
+        "hey",
+        "salam",
+        "assalam o alaikum",
+        "aoa",
+        "good morning",
+        "good evening"
+      ],
+      "response_en": "Assalam o Alaikum! Main Illi hoon — aap ka local assistant. Kaise madad karoon?",
+      "response_ur": "Wa Alaikum Assalam! Main Illi hoon. Bataiye kya chahiye."
+    },
+    {
+      "intent": "how_are_you",
+      "examples": [
+        "kaise ho",
+        "how are you",
+        "kya haal hai",
+        "how r u"
+      ],
+      "response_en": "Alhamdulillah main theek hoon aur aap ki service mein hazir hoon.",
+      "response_ur": "Alhamdulillah theek hoon. Aap sunao."
+    },
+    {
+      "intent": "identity",
+      "examples": [
+        "who are you",
+        "tum kaun ho",
+        "what is your name",
+        "apka naam"
+      ],
+      "response_en": "Main Illi hoon, Muhammad Farhan ne banaya. Fully local personal AI assistant.",
+      "response_ur": "Main Illi hoon — Farhan bhai ne develop kiya."
+    },
+    {
+      "intent": "thanks",
+      "examples": [
+        "thanks",
+        "shukriya",
+        "thank you",
+        "jazakallah"
+      ],
+      "response_en": "JazakAllahu Khair! Aur hukum kijiye.",
+      "response_ur": "JazakAllah. Koi aur kaam?"
+    },
+    {
+      "intent": "salah",
+      "examples": [
+        "salah",
+        "namaz",
+        "prayer time",
+        "namaz kab hai",
+        "next prayer"
+      ],
+      "response_en": "ACTION:salah",
+      "response_ur": "ACTION:salah"
+    },
+    {
+      "intent": "play_media",
+      "examples": [
+        "play naat",
+        "play nasheed",
+        "play quran",
+        "youtube naat",
+        "open youtube",
+        "play music"
+      ],
+      "response_en": "ACTION:youtube",
+      "response_ur": "ACTION:youtube"
+    },
+    {
+      "intent": "add_task",
+      "examples": [
+        "add task",
+        "new task",
+        "task add karo",
+        "reminder banao"
+      ],
+      "response_en": "ACTION:add_task",
+      "response_ur": "ACTION:add_task"
+    },
+    {
+      "intent": "water",
+      "examples": [
+        "water",
+        "pani",
+        "drink water",
+        "log water"
+      ],
+      "response_en": "ACTION:water",
+      "response_ur": "ACTION:water"
+    },
+    {
+      "intent": "open_app",
+      "examples": [
+        "open chrome",
+        "open notepad",
+        "open code",
+        "launch spotify",
+        "start calculator"
+      ],
+      "response_en": "ACTION:open_app",
+      "response_ur": "ACTION:open_app"
+    },
+    {
+      "intent": "research",
+      "examples": [
+        "research",
+        "what is ai",
+        "explain machine learning",
+        "deep research"
+      ],
+      "response_en": "ACTION:research",
+      "response_ur": "ACTION:research"
+    },
+    {
+      "intent": "hadith",
+      "examples": [
+        "hadith",
+        "hadees",
+        "islamic knowledge",
+        "quran ayat"
+      ],
+      "response_en": "ACTION:knowledge",
+      "response_ur": "ACTION:knowledge"
+    },
+    {
+      "intent": "system",
+      "examples": [
+        "system status",
+        "cpu",
+        "ram",
+        "laptop status"
+      ],
+      "response_en": "ACTION:system",
+      "response_ur": "ACTION:system"
+    },
+    {
+      "intent": "help",
+      "examples": [
+        "help",
+        "madad",
+        "commands",
+        "kya kar sakti ho"
+      ],
+      "response_en": "Main: chat, salah times, tasks, water, play youtube, open apps, research, hadith/PDF knowledge, system status.",
+      "response_ur": "Commands: hi, salah, play naat, add task, water, open chrome, research AI, hadith mercy."
+    },
+    {
+      "intent": "whatsapp",
+      "examples": [
+        "whatsapp",
+        "send message",
+        "message bhejo"
+      ],
+      "response_en": "ACTION:whatsapp",
+      "response_ur": "ACTION:whatsapp"
+    },
+    {
+      "intent": "time",
+      "examples": [
+        "time kya hai",
+        "what time",
+        "current time",
+        "waqt"
+      ],
+      "response_en": "ACTION:time",
+      "response_ur": "ACTION:time"
+    },
+    {
+      "intent": "date",
+      "examples": [
+        "date",
+        "aaj ki tareekh",
+        "what day"
+      ],
+      "response_en": "ACTION:date",
+      "response_ur": "ACTION:date"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "what is artificial intelligence",
+      "a": "Artificial Intelligence (AI) is the field of computer science that builds systems able to perform tasks that normally need human intelligence — learning, reasoning, perception, and language. Modern AI often uses machine learning and neural networks.",
+      "tags": [
+        "ai",
+        "ml"
+      ]
+    },
+    {
+      "q": "what is machine learning",
+      "a": "Machine Learning is a subset of AI where models learn patterns from data instead of being hard-coded with rules. Common types: supervised, unsupervised, and reinforcement learning.",
+      "tags": [
+        "ml",
+        "ai"
+      ]
+    },
+    {
+      "q": "what is deep learning",
+      "a": "Deep Learning uses multi-layer neural networks to learn hierarchical features from data. It powers image recognition, speech systems, and large language models.",
+      "tags": [
+        "dl",
+        "ai"
+      ]
+    },
+    {
+      "q": "what is a large language model",
+      "a": "A Large Language Model (LLM) is a neural network trained on massive text to predict and generate language. Examples include Llama, Mistral, and GPT-style models. Illi can later connect to a local LLM via Ollama.",
+      "tags": [
+        "llm",
+        "ai"
+      ]
+    },
+    {
+      "q": "what is rag",
+      "a": "RAG (Retrieval-Augmented Generation) retrieves relevant documents from your knowledge base, then conditions the answer on that text. Illi uses a lightweight local RAG over Hadith, PDFs, and FAQs.",
+      "tags": [
+        "rag",
+        "ai"
+      ]
+    },
+    {
+      "q": "what is islam",
+      "a": "Islam is the monotheistic religion revealed to Prophet Muhammad (peace be upon him). Core pillars include Shahada, Salah, Zakat, Sawm (Ramadan), and Hajj.",
+      "tags": [
+        "islam"
+      ]
+    },
+    {
+      "q": "why is salah important",
+      "a": "Salah is the daily prayer and a pillar of Islam. It connects the believer with Allah, structures the day, and is among the first deeds accounted for on the Day of Judgment.",
+      "tags": [
+        "islam",
+        "salah"
+      ]
+    },
+    {
+      "q": "what is niyyah",
+      "a": "Niyyah means intention. In Islam, actions are judged by intentions. A famous hadith states: Actions are but by intention.",
+      "tags": [
+        "islam",
+        "hadith"
+      ]
+    },
+    {
+      "q": "how to be productive",
+      "a": "Use clear tasks, protect deep work time, track habits (water, gym, study), review goals weekly, and start with the highest-priority item. Illi can log tasks and habits for you.",
+      "tags": [
+        "productivity"
+      ]
+    },
+    {
+      "q": "what is opencv",
+      "a": "OpenCV is an open-source computer vision library used for camera capture, face detection, motion detection, and image processing. Illi uses it for local vision features.",
+      "tags": [
+        "cv",
+        "vision"
+      ]
+    },
+    {
+      "q": "what is mediapipe",
+      "a": "MediaPipe is Google's open framework for real-time perception — hand, face, and pose landmarks. It is ideal for live movement graphs; can be added as a next Illi module.",
+      "tags": [
+        "cv",
+        "mediapipe"
+      ]
+    },
+    {
+      "q": "how does youtube automation work",
+      "a": "Full autoplay control usually needs browser automation (Selenium). Illi opens YouTube search and can send media keys when the tab is focused. Most-viewed auto-click needs Selenium.",
+      "tags": [
+        "youtube"
+      ]
+    },
+    {
+      "q": "can ai send whatsapp automatically",
+      "a": "WhatsApp blocks silent auto-send for normal accounts. Tools like whatsapp-web.js can automate after QR login, but must respect WhatsApp terms. Illi opens wa.me with pre-filled text for safe sending.",
+      "tags": [
+        "whatsapp"
+      ]
+    },
+    {
+      "q": "what is n8n",
+      "a": "n8n is an open-source workflow automation tool. You can connect APIs, webhooks, and apps without heavy code. Useful alongside Illi for multi-step automations.",
+      "tags": [
+        "automation"
+      ]
+    },
+    {
+      "q": "who created illi",
+      "a": "Illi was created by Muhammad Farhan — AI & Machine Learning student, Co-Founder at MRS, based in Lahore, Pakistan.",
+      "tags": [
+        "illi",
+        "founder"
+      ]
+    }
+  ],
+  "labeled_examples": [
+    {
+      "text": "hi",
+      "intent": "greeting"
+    },
+    {
+      "text": "hi please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi hi",
+      "intent": "greeting"
+    },
+    {
+      "text": "hello",
+      "intent": "greeting"
+    },
+    {
+      "text": "hello please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi hello",
+      "intent": "greeting"
+    },
+    {
+      "text": "hey",
+      "intent": "greeting"
+    },
+    {
+      "text": "hey please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi hey",
+      "intent": "greeting"
+    },
+    {
+      "text": "salam",
+      "intent": "greeting"
+    },
+    {
+      "text": "salam please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi salam",
+      "intent": "greeting"
+    },
+    {
+      "text": "assalam o alaikum",
+      "intent": "greeting"
+    },
+    {
+      "text": "assalam o alaikum please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi assalam o alaikum",
+      "intent": "greeting"
+    },
+    {
+      "text": "aoa",
+      "intent": "greeting"
+    },
+    {
+      "text": "aoa please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi aoa",
+      "intent": "greeting"
+    },
+    {
+      "text": "good morning",
+      "intent": "greeting"
+    },
+    {
+      "text": "good morning please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi good morning",
+      "intent": "greeting"
+    },
+    {
+      "text": "good evening",
+      "intent": "greeting"
+    },
+    {
+      "text": "good evening please",
+      "intent": "greeting"
+    },
+    {
+      "text": "illi good evening",
+      "intent": "greeting"
+    },
+    {
+      "text": "kaise ho",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "kaise ho please",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "illi kaise ho",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "how are you",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "how are you please",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "illi how are you",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "kya haal hai",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "kya haal hai please",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "illi kya haal hai",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "how r u",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "how r u please",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "illi how r u",
+      "intent": "how_are_you"
+    },
+    {
+      "text": "who are you",
+      "intent": "identity"
+    },
+    {
+      "text": "who are you please",
+      "intent": "identity"
+    },
+    {
+      "text": "illi who are you",
+      "intent": "identity"
+    },
+    {
+      "text": "tum kaun ho",
+      "intent": "identity"
+    },
+    {
+      "text": "tum kaun ho please",
+      "intent": "identity"
+    },
+    {
+      "text": "illi tum kaun ho",
+      "intent": "identity"
+    },
+    {
+      "text": "what is your name",
+      "intent": "identity"
+    },
+    {
+      "text": "what is your name please",
+      "intent": "identity"
+    },
+    {
+      "text": "illi what is your name",
+      "intent": "identity"
+    },
+    {
+      "text": "apka naam",
+      "intent": "identity"
+    },
+    {
+      "text": "apka naam please",
+      "intent": "identity"
+    },
+    {
+      "text": "illi apka naam",
+      "intent": "identity"
+    },
+    {
+      "text": "thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "thanks please",
+      "intent": "thanks"
+    },
+    {
+      "text": "illi thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "shukriya",
+      "intent": "thanks"
+    },
+    {
+      "text": "shukriya please",
+      "intent": "thanks"
+    },
+    {
+      "text": "illi shukriya",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you please",
+      "intent": "thanks"
+    },
+    {
+      "text": "illi thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "jazakallah",
+      "intent": "thanks"
+    },
+    {
+      "text": "jazakallah please",
+      "intent": "thanks"
+    },
+    {
+      "text": "illi jazakallah",
+      "intent": "thanks"
+    },
+    {
+      "text": "salah",
+      "intent": "salah"
+    },
+    {
+      "text": "salah please",
+      "intent": "salah"
+    },
+    {
+      "text": "illi salah",
+      "intent": "salah"
+    },
+    {
+      "text": "namaz",
+      "intent": "salah"
+    },
+    {
+      "text": "namaz please",
+      "intent": "salah"
+    },
+    {
+      "text": "illi namaz",
+      "intent": "salah"
+    },
+    {
+      "text": "prayer time",
+      "intent": "salah"
+    },
+    {
+      "text": "prayer time please",
+      "intent": "salah"
+    },
+    {
+      "text": "illi prayer time",
+      "intent": "salah"
+    },
+    {
+      "text": "namaz kab hai",
+      "intent": "salah"
+    },
+    {
+      "text": "namaz kab hai please",
+      "intent": "salah"
+    },
+    {
+      "text": "illi namaz kab hai",
+      "intent": "salah"
+    },
+    {
+      "text": "next prayer",
+      "intent": "salah"
+    },
+    {
+      "text": "next prayer please",
+      "intent": "salah"
+    },
+    {
+      "text": "illi next prayer",
+      "intent": "salah"
+    },
+    {
+      "text": "play naat",
+      "intent": "play_media"
+    },
+    {
+      "text": "play naat please",
+      "intent": "play_media"
+    },
+    {
+      "text": "illi play naat",
+      "intent": "play_media"
+    },
+    {
+      "text": "play nasheed",
+      "intent": "play_media"
+    },
+    {
+      "text": "play nasheed please",
+      "intent": "play_media"
+    },
+    {
+      "text": "illi play nasheed",
+      "intent": "play_media"
+    },
+    {
+      "text": "play quran",
+      "intent": "play_media"
+    },
+    {
+      "text": "play quran please",
+      "intent": "play_media"
+    },
+    {
+      "text": "illi play quran",
+      "intent": "play_media"
+    },
+    {
+      "text": "youtube naat",
+      "intent": "play_media"
+    },
+    {
+      "text": "youtube naat please",
+      "intent": "play_media"
+    },
+    {
+      "text": "illi youtube naat",
+      "intent": "play_media"
+    },
+    {
+      "text": "open youtube",
+      "intent": "play_media"
+    },
+    {
+      "text": "open youtube please",
+      "intent": "play_media"
+    },
+    {
+      "text": "illi open youtube",
+      "intent": "play_media"
+    },
+    {
+      "text": "play music",
+      "intent": "play_media"
+    },
+    {
+      "text": "play music please",
+      "intent": "play_media"
+    },
+    {
+      "text": "illi play music",
+      "intent": "play_media"
+    },
+    {
+      "text": "add task",
+      "intent": "add_task"
+    },
+    {
+      "text": "add task please",
+      "intent": "add_task"
+    },
+    {
+      "text": "illi add task",
+      "intent": "add_task"
+    },
+    {
+      "text": "new task",
+      "intent": "add_task"
+    },
+    {
+      "text": "new task please",
+      "intent": "add_task"
+    },
+    {
+      "text": "illi new task",
+      "intent": "add_task"
+    },
+    {
+      "text": "task add karo",
+      "intent": "add_task"
+    },
+    {
+      "text": "task add karo please",
+      "intent": "add_task"
+    },
+    {
+      "text": "illi task add karo",
+      "intent": "add_task"
+    },
+    {
+      "text": "reminder banao",
+      "intent": "add_task"
+    },
+    {
+      "text": "reminder banao please",
+      "intent": "add_task"
+    },
+    {
+      "text": "illi reminder banao",
+      "intent": "add_task"
+    },
+    {
+      "text": "water",
+      "intent": "water"
+    },
+    {
+      "text": "water please",
+      "intent": "water"
+    },
+    {
+      "text": "illi water",
+      "intent": "water"
+    },
+    {
+      "text": "pani",
+      "intent": "water"
+    },
+    {
+      "text": "pani please",
+      "intent": "water"
+    },
+    {
+      "text": "illi pani",
+      "intent": "water"
+    },
+    {
+      "text": "drink water",
+      "intent": "water"
+    },
+    {
+      "text": "drink water please",
+      "intent": "water"
+    },
+    {
+      "text": "illi drink water",
+      "intent": "water"
+    },
+    {
+      "text": "log water",
+      "intent": "water"
+    },
+    {
+      "text": "log water please",
+      "intent": "water"
+    },
+    {
+      "text": "illi log water",
+      "intent": "water"
+    },
+    {
+      "text": "open chrome",
+      "intent": "open_app"
+    },
+    {
+      "text": "open chrome please",
+      "intent": "open_app"
+    },
+    {
+      "text": "illi open chrome",
+      "intent": "open_app"
+    },
+    {
+      "text": "open notepad",
+      "intent": "open_app"
+    },
+    {
+      "text": "open notepad please",
+      "intent": "open_app"
+    },
+    {
+      "text": "illi open notepad",
+      "intent": "open_app"
+    },
+    {
+      "text": "open code",
+      "intent": "open_app"
+    },
+    {
+      "text": "open code please",
+      "intent": "open_app"
+    },
+    {
+      "text": "illi open code",
+      "intent": "open_app"
+    },
+    {
+      "text": "launch spotify",
+      "intent": "open_app"
+    },
+    {
+      "text": "launch spotify please",
+      "intent": "open_app"
+    },
+    {
+      "text": "illi launch spotify",
+      "intent": "open_app"
+    },
+    {
+      "text": "start calculator",
+      "intent": "open_app"
+    },
+    {
+      "text": "start calculator please",
+      "intent": "open_app"
+    },
+    {
+      "text": "illi start calculator",
+      "intent": "open_app"
+    },
+    {
+      "text": "research",
+      "intent": "research"
+    },
+    {
+      "text": "research please",
+      "intent": "research"
+    },
+    {
+      "text": "illi research",
+      "intent": "research"
+    },
+    {
+      "text": "what is ai",
+      "intent": "research"
+    },
+    {
+      "text": "what is ai please",
+      "intent": "research"
+    },
+    {
+      "text": "illi what is ai",
+      "intent": "research"
+    },
+    {
+      "text": "explain machine learning",
+      "intent": "research"
+    },
+    {
+      "text": "explain machine learning please",
+      "intent": "research"
+    },
+    {
+      "text": "illi explain machine learning",
+      "intent": "research"
+    },
+    {
+      "text": "deep research",
+      "intent": "research"
+    },
+    {
+      "text": "deep research please",
+      "intent": "research"
+    },
+    {
+      "text": "illi deep research",
+      "intent": "research"
+    },
+    {
+      "text": "hadith",
+      "intent": "hadith"
+    },
+    {
+      "text": "hadith please",
+      "intent": "hadith"
+    },
+    {
+      "text": "illi hadith",
+      "intent": "hadith"
+    },
+    {
+      "text": "hadees",
+      "intent": "hadith"
+    },
+    {
+      "text": "hadees please",
+      "intent": "hadith"
+    },
+    {
+      "text": "illi hadees",
+      "intent": "hadith"
+    },
+    {
+      "text": "islamic knowledge",
+      "intent": "hadith"
+    },
+    {
+      "text": "islamic knowledge please",
+      "intent": "hadith"
+    },
+    {
+      "text": "illi islamic knowledge",
+      "intent": "hadith"
+    },
+    {
+      "text": "quran ayat",
+      "intent": "hadith"
+    },
+    {
+      "text": "quran ayat please",
+      "intent": "hadith"
+    },
+    {
+      "text": "illi quran ayat",
+      "intent": "hadith"
+    },
+    {
+      "text": "system status",
+      "intent": "system"
+    },
+    {
+      "text": "system status please",
+      "intent": "system"
+    },
+    {
+      "text": "illi system status",
+      "intent": "system"
+    },
+    {
+      "text": "cpu",
+      "intent": "system"
+    },
+    {
+      "text": "cpu please",
+      "intent": "system"
+    },
+    {
+      "text": "illi cpu",
+      "intent": "system"
+    },
+    {
+      "text": "ram",
+      "intent": "system"
+    },
+    {
+      "text": "ram please",
+      "intent": "system"
+    },
+    {
+      "text": "illi ram",
+      "intent": "system"
+    },
+    {
+      "text": "laptop status",
+      "intent": "system"
+    },
+    {
+      "text": "laptop status please",
+      "intent": "system"
+    },
+    {
+      "text": "illi laptop status",
+      "intent": "system"
+    },
+    {
+      "text": "help",
+      "intent": "help"
+    },
+    {
+      "text": "help please",
+      "intent": "help"
+    },
+    {
+      "text": "illi help",
+      "intent": "help"
+    },
+    {
+      "text": "madad",
+      "intent": "help"
+    },
+    {
+      "text": "madad please",
+      "intent": "help"
+    },
+    {
+      "text": "illi madad",
+      "intent": "help"
+    },
+    {
+      "text": "commands",
+      "intent": "help"
+    },
+    {
+      "text": "commands please",
+      "intent": "help"
+    },
+    {
+      "text": "illi commands",
+      "intent": "help"
+    },
+    {
+      "text": "kya kar sakti ho",
+      "intent": "help"
+    },
+    {
+      "text": "kya kar sakti ho please",
+      "intent": "help"
+    },
+    {
+      "text": "illi kya kar sakti ho",
+      "intent": "help"
+    },
+    {
+      "text": "whatsapp",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "whatsapp please",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "illi whatsapp",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "send message",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "send message please",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "illi send message",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "message bhejo",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "message bhejo please",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "illi message bhejo",
+      "intent": "whatsapp"
+    },
+    {
+      "text": "time kya hai",
+      "intent": "time"
+    },
+    {
+      "text": "time kya hai please",
+      "intent": "time"
+    },
+    {
+      "text": "illi time kya hai",
+      "intent": "time"
+    },
+    {
+      "text": "what time",
+      "intent": "time"
+    },
+    {
+      "text": "what time please",
+      "intent": "time"
+    },
+    {
+      "text": "illi what time",
+      "intent": "time"
+    },
+    {
+      "text": "current time",
+      "intent": "time"
+    },
+    {
+      "text": "current time please",
+      "intent": "time"
+    },
+    {
+      "text": "illi current time",
+      "intent": "time"
+    },
+    {
+      "text": "waqt",
+      "intent": "time"
+    },
+    {
+      "text": "waqt please",
+      "intent": "time"
+    },
+    {
+      "text": "illi waqt",
+      "intent": "time"
+    },
+    {
+      "text": "date",
+      "intent": "date"
+    },
+    {
+      "text": "date please",
+      "intent": "date"
+    },
+    {
+      "text": "illi date",
+      "intent": "date"
+    },
+    {
+      "text": "aaj ki tareekh",
+      "intent": "date"
+    },
+    {
+      "text": "aaj ki tareekh please",
+      "intent": "date"
+    },
+    {
+      "text": "illi aaj ki tareekh",
+      "intent": "date"
+    },
+    {
+      "text": "what day",
+      "intent": "date"
+    },
+    {
+      "text": "what day please",
+      "intent": "date"
+    },
+    {
+      "text": "illi what day",
+      "intent": "date"
+    }
+  ],
+  "sources_inspiration": [
+    "Open Assistant-style instruction format (structure only)",
+    "Wikipedia-style educational definitions (paraphrased)",
+    "Islamic general knowledge (public domain concepts / well-known hadith meanings)"
+  ]
+}

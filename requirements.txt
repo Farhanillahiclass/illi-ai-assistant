@@ -1,0 +1,5 @@
+flask>=3.0.0
+psutil>=5.9.0
+pypdf>=4.0.0
+numpy<2.0
+opencv-python>=4.8.0,<4.10

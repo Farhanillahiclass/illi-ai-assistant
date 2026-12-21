@@ -1,0 +1,30 @@
+{
+  "name": "Muhammad Farhan",
+  "title": "AI & Machine Learning Student | MRS Researcher | Python & AI Developer",
+  "roles": [
+    "MRS Researcher",
+    "AI & Machine Learning Student",
+    "Python Developer",
+    "AI & Automation Enthusiast"
+  ],
+  "linkedin": "https://www.linkedin.com/in/muhammadfarhanmrs",
+  "github": "https://github.com/Farhanillahiclass",
+  "website": "https://mrsplatform.tech",
+  "youtube": "https://www.youtube.com/@FarhanMRSDeveloper",
+  "focus": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Python",
+    "AI Agents",
+    "Automation",
+    "Open-Source Software"
+  ],
+  "projects": [
+    "ILLI AI Assistant",
+    "Galaxy Classification (SDSS)",
+    "Exoplanet Detection",
+    "Quantum Star Simulation",
+    "CIVID Dataset"
+  ],
+  "quote": "Building practical AI systems through software, research, and open-source innovation."
+}
