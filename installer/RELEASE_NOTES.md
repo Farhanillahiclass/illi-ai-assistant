@@ -1,8 +1,8 @@
-# ILLI AI 1.2.6 — Windows Installer
+# ILLI AI 1.2.7 — Windows Installer
 
 ## Status
 
-Prepared and validated locally. This installer has not been attached to a GitHub release or published as a PyPI artifact.
+Prepared for the 1.2.7 release. The installer binary and Windows validation for this patch release are pending on Windows hardware.
 
 ## Installation
 
@@ -20,12 +20,10 @@ Prepared and validated locally. This installer has not been attached to a GitHub
 
 ## Local validation
 
-Built on Windows 11 x64 (OS build 22621) with Python 3.12.13, PyInstaller 6.22.3, and Inno Setup 7.1.1.
+Run `BUILD_AND_TEST_WINDOWS_INSTALLER.bat` on Windows 10 or 11 x64 after Inno Setup 6 or 7 is installed. The script builds, installs, launches, validates, uninstalls, and reinstalls an isolated 1.2.7 installer.
 
-The local build/test command completed with 12 checks passed, including Python compilation, 8 project tests, installer compilation, fresh installation, Start Menu and Desktop shortcut launches, dashboard/API/resource checks, uninstall, reinstall, user-data preservation, and an isolated install/import/CLI/API smoke test of the published `illi-ai-professional==1.2.6` package.
-
-Windows 10 was not available for testing. The existing PyPI package was not changed or uploaded.
+The 1.2.6 installer was previously built and tested locally on Windows 11 x64. It must not be reused as a 1.2.7 release artifact.
 
 ## Build output
 
-`dist\installer\ILLI-AI-Setup-1.2.6.exe` (local build output; generated binaries are not committed).
+`dist\installer\ILLI-AI-Setup-1.2.7.exe` (generated locally; not committed until a validated Windows build exists).

@@ -1,6 +1,7 @@
 """Command-line entry point for ILLI AI."""
 
 import argparse
+import importlib.util
 import os
 import subprocess
 import sys
@@ -12,6 +13,46 @@ from illi_ai.app import main as run_server
 
 _DASHBOARD_URL = "http://127.0.0.1:5000"
 _SHORTCUT_NAME = "ILLI AI.lnk"
+
+
+def _check_supported_python() -> list[str]:
+    version = sys.version_info
+    major = version[0]
+    minor = version[1]
+    if (major, minor) not in ((3, 10), (3, 11), (3, 12)):
+        return [
+            "Unsupported Python "
+            f"{major}.{minor}. "
+            "ILLI AI requires Python 3.10, 3.11, or 3.12."
+        ]
+    return []
+
+
+def _check_runtime_dependencies() -> list[str]:
+    required = (
+        ("Flask", "flask"),
+        ("psutil", "psutil"),
+        ("pypdf", "pypdf"),
+        ("NumPy", "numpy"),
+        ("OpenCV", "cv2"),
+    )
+    missing = []
+    for display_name, module_name in required:
+        if importlib.util.find_spec(module_name) is None:
+            missing.append(f"Missing dependency: {display_name} ({module_name}).")
+    return missing
+
+
+def _run_startup_check() -> list[str]:
+    problems = _check_supported_python()
+    problems.extend(_check_runtime_dependencies())
+    if os.environ.get("ILLI_ALLOW_REMOTE") == "1" and not os.environ.get("ILLI_AUTH_TOKEN"):
+        problems.append(
+            "Remote dashboard mode is enabled but ILLI_AUTH_TOKEN is missing."
+        )
+    if not sys.platform.startswith("win") and sys.platform != "linux" and sys.platform != "darwin":
+        problems.append(f"Unsupported operating system: {sys.platform}.")
+    return problems
 
 
 def _run_powershell(script: str, environment=None) -> str:
@@ -121,6 +162,11 @@ def main(argv=None) -> int:
         prog="illi-ai",
         description="Start the local ILLI AI dashboard or manage its Windows shortcut.",
     )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Check Python, dependencies, and startup configuration without opening the dashboard.",
+    )
     shortcut_options = parser.add_mutually_exclusive_group()
     shortcut_options.add_argument(
         "--setup-shortcut",
@@ -138,6 +184,18 @@ def main(argv=None) -> int:
         help="Remove only the ILLI AI Desktop shortcut.",
     )
     args = parser.parse_args(argv)
+
+    if args.check:
+        problems = _run_startup_check()
+        if problems:
+            for problem in problems:
+                print(f"ERROR: {problem}", file=sys.stderr)
+            print("Fix the checks above, then rerun `illi-ai --check`.", file=sys.stderr)
+            return 1
+        print(f"ILLI AI {__import__('illi_ai').__version__} startup check passed.")
+        print("Python and required dependencies are available.")
+        print("Dashboard configuration: http://127.0.0.1:5000")
+        return 0
 
     if args.setup_shortcut or args.repair_shortcut:
         try:

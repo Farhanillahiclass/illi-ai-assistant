@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Farhanillahiclass/illi-ai-assistant/security/advisories/new
+    about: Do not disclose vulnerabilities in public issues.

@@ -17,7 +17,7 @@ class IlliCore:
     def __init__(self):
         self.name = "ILLI AI"
         self.creator = "Muhammad Farhan"
-        self.version = "1.2.6"
+        self.version = "1.2.7"
         self.memory = {}
         self.load_memory()
         print(f"[Illi] Core v{self.version} initialized")

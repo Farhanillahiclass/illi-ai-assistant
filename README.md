@@ -1,11 +1,21 @@
-# ILLI AI 1.2.6
+# ILLI AI 1.2.7
 
 **A local-first personal assistant with a web dashboard, productivity tools, system monitoring, and optional desktop integrations.**
 
 ILLI AI runs on your computer and provides a browser-based interface for selected personal productivity and system tools. Its command and FAQ handling uses bundled local intent/response data; ILLI is **not** a ChatGPT-equivalent foundation model.
 
+## Quick start
+
+1. Confirm that Python 3.10, 3.11, or 3.12 is installed.
+2. Run `python -m pip install illi-ai-professional`.
+3. Run `illi-ai --check` to verify Python and dependencies.
+4. Run `illi-ai`, then open <http://127.0.0.1:5000>.
+5. Stop ILLI by pressing `Ctrl+C` in the terminal.
+
+For a complete beginner-friendly guide, see [Installation](docs/INSTALLATION.md). For startup and package errors, see [Troubleshooting](docs/TROUBLESHOOTING.md).
+
 [![PyPI version](https://img.shields.io/pypi/v/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
-[![Python versions](https://img.shields.io/pypi/pyversions/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/1.2.6/)
+[![Python versions](https://img.shields.io/pypi/pyversions/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/1.2.7/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## What ILLI AI does
@@ -79,7 +89,7 @@ python -m pip install illi-ai-professional
 illi-ai
 ```
 
-To build and test the installer locally, install Inno Setup 6 or 7, then run `BUILD_AND_TEST_WINDOWS_INSTALLER.bat` from the repository root. The script uses an isolated build environment and writes `dist\installer\ILLI-AI-Setup-1.2.6.exe`. Set `ISCC_PATH` if `ISCC.exe` is not discoverable. The build/test process requires network access to install build dependencies and validate the published PyPI package. Windows installer integration checks require port 5000 to be available; they use temporary Start Menu and Desktop locations rather than changing the current user's shortcuts. See [installer release notes](installer/RELEASE_NOTES.md) for the local validation summary.
+To build and test the installer locally, install Inno Setup 6 or 7, then run `BUILD_AND_TEST_WINDOWS_INSTALLER.bat` from the repository root. The script uses an isolated build environment and writes `dist\installer\ILLI-AI-Setup-1.2.7.exe`. Set `ISCC_PATH` if `ISCC.exe` is not discoverable. The build/test process requires network access to install build dependencies and validate the published PyPI package. Windows installer integration checks require port 5000 to be available; they use temporary Start Menu and Desktop locations rather than changing the current user's shortcuts. See [installer release notes](installer/RELEASE_NOTES.md) for the local validation summary.
 
 ## Run from source
 
@@ -195,6 +205,10 @@ The Flask dashboard and API are **local and unauthenticated**. The server binds 
 
 Contributions and issue reports are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a change. Please include reproduction steps and your OS/Python versions, and remove personal data or secrets from logs.
 
+- Development setup: [Development guide](docs/DEVELOPMENT.md)
+- Feature roadmap: [ROADMAP.md](ROADMAP.md)
+- Security policy: [SECURITY.md](SECURITY.md)
+
 ## License
 
 ILLI AI is distributed under the [MIT License](LICENSE).
@@ -204,5 +218,5 @@ ILLI AI is distributed under the [MIT License](LICENSE).
 - **Author:** Muhammad Farhan
 - **GitHub:** <https://github.com/Farhanillahiclass>
 - **Repository:** <https://github.com/Farhanillahiclass/illi-ai-assistant>
-- **PyPI:** <https://pypi.org/project/illi-ai-professional/1.2.6/>
+- **PyPI:** <https://pypi.org/project/illi-ai-professional/1.2.7/>
 - **LinkedIn:** <https://www.linkedin.com/in/muhammadfarhanmrs>

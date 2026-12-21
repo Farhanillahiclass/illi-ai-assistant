@@ -132,7 +132,7 @@ function Test-ShortcutLaunch {
                 $knowledge = Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/knowledge" -TimeoutSec 2
                 $founder = Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/founder" -TimeoutSec 2
                 $settings = Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/settings" -TimeoutSec 2
-                if ($dashboard.StatusCode -eq 200 -and $dashboard.Content -match "ILLI AI" -and $styles.StatusCode -eq 200 -and $styles.Content.Length -gt 0 -and $applicationScript.StatusCode -eq 200 -and $applicationScript.Content.Length -gt 0 -and $status.name -eq "ILLI AI" -and $status.version -eq "1.2.6" -and $knowledge.count -gt 0 -and $founder.name -eq "Muhammad Farhan" -and $null -ne $settings) {
+                if ($dashboard.StatusCode -eq 200 -and $dashboard.Content -match "ILLI AI" -and $styles.StatusCode -eq 200 -and $styles.Content.Length -gt 0 -and $applicationScript.StatusCode -eq 200 -and $applicationScript.Content.Length -gt 0 -and $status.name -eq "ILLI AI" -and $status.version -eq "1.2.7" -and $knowledge.count -gt 0 -and $founder.name -eq "Muhammad Farhan" -and $null -ne $settings) {
                     $serverStarted = $true
                     break
                 }
@@ -342,11 +342,11 @@ try {
 
     $productionArguments = @(
         "/O$installerOutput",
-        "/FILLI-AI-Setup-1.2.6",
+        "/FILLI-AI-Setup-1.2.7",
         $issFile
     )
     Invoke-CheckedCommand -Executable $iscc -Arguments $productionArguments -WorkingDirectory $repo
-    $productionSetup = Join-Path $installerOutput "ILLI-AI-Setup-1.2.6.exe"
+    $productionSetup = Join-Path $installerOutput "ILLI-AI-Setup-1.2.7.exe"
     if (-not (Test-Path -LiteralPath $productionSetup -PathType Leaf)) {
         throw "Inno Setup did not produce the production installer."
     }
@@ -354,7 +354,7 @@ try {
     if ($setupInfo.Length -lt 1000000) {
         throw "The installer file is unexpectedly small ($($setupInfo.Length) bytes)."
     }
-    Write-Pass "Inno Setup produced the branded version 1.2.6 installer ($($setupInfo.Length) bytes)"
+    Write-Pass "Inno Setup produced the branded version 1.2.7 installer ($($setupInfo.Length) bytes)"
 
     $script:installDir = Join-Path $script:testRoot "installed app"
     $testOutput = Join-Path $script:testRoot "test-setup"
@@ -372,11 +372,11 @@ try {
 
     $testCompileArguments = @(
         "/O$testOutput",
-        "/FILLI-AI-Setup-Test-1.2.6",
+        "/FILLI-AI-Setup-Test-1.2.7",
         $script:testIss
     )
     Invoke-CheckedCommand -Executable $iscc -Arguments $testCompileArguments -WorkingDirectory $repo
-    $testSetup = Join-Path $testOutput "ILLI-AI-Setup-Test-1.2.6.exe"
+    $testSetup = Join-Path $testOutput "ILLI-AI-Setup-Test-1.2.7.exe"
     if (-not (Test-Path -LiteralPath $testSetup -PathType Leaf)) {
         throw "Inno Setup did not produce the isolated integration-test installer."
     }
@@ -449,13 +449,13 @@ try {
     $pypiEnvironment = Join-Path $script:testRoot "pypi-compatibility"
     $pypiPython = Join-Path $pypiEnvironment "Scripts\python.exe"
     Invoke-CheckedCommand -Executable $basePython -Arguments @("-m", "venv", $pypiEnvironment) -WorkingDirectory $script:testRoot
-    Invoke-CheckedCommand -Executable $pypiPython -Arguments @("-m", "pip", "install", "illi-ai-professional==1.2.6") -WorkingDirectory $script:testRoot
+    Invoke-CheckedCommand -Executable $pypiPython -Arguments @("-m", "pip", "install", "illi-ai-professional==1.2.7") -WorkingDirectory $script:testRoot
     $env:ILLI_HOME = Join-Path $script:testRoot "pypi-data"
-    Invoke-CheckedCommand -Executable $pypiPython -Arguments @("-c", "from importlib.metadata import version; from illi_ai.app import app; assert version('illi-ai-professional') == '1.2.6'; assert app.test_client().get('/').status_code == 200") -WorkingDirectory $script:testRoot
+    Invoke-CheckedCommand -Executable $pypiPython -Arguments @("-c", "from importlib.metadata import version; from illi_ai.app import app; assert version('illi-ai-professional') == '1.2.7'; assert app.test_client().get('/').status_code == 200") -WorkingDirectory $script:testRoot
     Invoke-CheckedCommand -Executable $pypiPython -Arguments @("-m", "illi_ai", "--help") -WorkingDirectory $script:testRoot
     Invoke-CheckedCommand -Executable (Join-Path $pypiEnvironment "Scripts\illi-ai.exe") -Arguments @("--help") -WorkingDirectory $script:testRoot
     Invoke-CheckedCommand -Executable $pypiPython -Arguments @("-m", "pip", "check") -WorkingDirectory $script:testRoot
-    Write-Pass "Published PyPI 1.2.6 installs, imports, launches, and remains dependency-consistent"
+    Write-Pass "Published PyPI 1.2.7 installs, imports, launches, and remains dependency-consistent"
 
     $script:buildSucceeded = $true
     $exitCode = 0

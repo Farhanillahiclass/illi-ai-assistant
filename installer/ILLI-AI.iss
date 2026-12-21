@@ -1,5 +1,5 @@
 #define AppName "ILLI AI"
-#define AppVersion "1.2.6"
+#define AppVersion "1.2.7"
 #define AppPublisher "Muhammad Farhan"
 
 #ifdef InstallerTest
@@ -18,7 +18,7 @@ AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL=https://github.com/Farhanillahiclass/illi-ai-assistant
 AppSupportURL=https://github.com/Farhanillahiclass/illi-ai-assistant/issues
-AppUpdatesURL=https://pypi.org/project/illi-ai-professional/1.2.6/
+AppUpdatesURL=https://pypi.org/project/illi-ai-professional/1.2.7/
 DefaultDirName={localappdata}\Programs\ILLI AI
 DefaultGroupName=ILLI AI
 DisableProgramGroupPage=yes
@@ -31,10 +31,10 @@ LicenseFile=..\LICENSE
 SetupIconFile=..\src\illi_ai\resources\illi.ico
 UninstallDisplayIcon={app}\illi-ai.exe
 OutputDir=..\dist\installer
-OutputBaseFilename=ILLI-AI-Setup-1.2.6
-VersionInfoVersion=1.2.6.0
+OutputBaseFilename=ILLI-AI-Setup-1.2.7
+VersionInfoVersion=1.2.7.0
 VersionInfoProductName=ILLI AI
-VersionInfoProductVersion=1.2.6
+VersionInfoProductVersion=1.2.7
 VersionInfoDescription=ILLI AI Windows Setup
 Compression=lzma2/ultra64
 SolidCompression=yes

@@ -17,6 +17,35 @@ if os.environ.get("ILLI_TEST_INSTALLED_PACKAGE") != "1":
 from illi_ai import cli
 
 
+def test_startup_check_supported_python(monkeypatch):
+    monkeypatch.setattr(
+        cli.sys,
+        "version_info",
+        (3, 12, 3, "final", 0),
+    )
+    assert cli._check_supported_python() == []
+
+
+def test_startup_check_reports_supported_python(monkeypatch):
+    monkeypatch.setattr(
+        cli.sys,
+        "version_info",
+        (3, 9, 18, "final", 0),
+    )
+    problems = cli._check_supported_python()
+    assert len(problems) == 1
+    assert "Python 3.10, 3.11, or 3.12" in problems[0]
+
+
+def test_startup_check_rejects_remote_mode_without_token(monkeypatch):
+    monkeypatch.setenv("ILLI_ALLOW_REMOTE", "1")
+    monkeypatch.delenv("ILLI_AUTH_TOKEN", raising=False)
+    monkeypatch.setattr(cli, "_check_supported_python", lambda: [])
+    monkeypatch.setattr(cli, "_check_runtime_dependencies", lambda: [])
+    problems = cli._run_startup_check()
+    assert any("ILLI_AUTH_TOKEN" in problem for problem in problems)
+
+
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows shortcut integration test")
 @pytest.mark.parametrize(
     ("frozen", "expected_arguments"),
