@@ -6,7 +6,7 @@ Release candidate status: **READY FOR USER REVIEW**
 
 PyPI upload status: **NOT PERFORMED**
 
-GitHub release asset upload status: **NOT PERFORMED**
+GitHub release asset upload status: **PENDING EXPLICIT RELEASE APPROVAL**
 
 ## Repository state
 

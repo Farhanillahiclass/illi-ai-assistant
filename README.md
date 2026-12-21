@@ -164,7 +164,9 @@ Read [SECURITY.md](SECURITY.md) and [Troubleshooting](docs/TROUBLESHOOTING.md).
 
 ## Screenshots
 
-Verified screenshots are not currently included. Do not mistake this repository preview for a screenshot gallery.
+### Dashboard preview
+
+![ILLI AI dashboard](docs/screenshots/illi-dashboard.png)
 
 ## Development
 
@@ -204,4 +206,4 @@ See [ROADMAP.md](ROADMAP.md). Proposed features are not implemented merely becau
 
 ## License
 
-ILI AI is available under the [MIT License](LICENSE).
+ILLI AI is available under the [MIT License](LICENSE).
