@@ -237,6 +237,23 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   background: rgba(59,130,246,0.12); color: var(--blue);
   padding: 4px 10px; border-radius: 6px;
 }
+.founder-summary {
+  max-width: 760px; margin: 0 auto 18px; color: var(--text2);
+  line-height: 1.7; text-align: left;
+}
+.founder-section-title { margin: 22px 0 10px; font-size: 16px; color: var(--text); }
+.founder-detail-list { max-width: 760px; margin: 0 auto; padding: 0; list-style: none; }
+.founder-detail-list li {
+  margin: 5px 0; padding: 8px 12px; border: 1px solid var(--border);
+  background: var(--bg3); border-radius: 8px; color: var(--text2); text-align: left;
+}
+.founder-entry {
+  max-width: 760px; margin: 8px auto; padding: 12px 14px;
+  border: 1px solid var(--border); background: var(--bg3); border-radius: 10px;
+  color: var(--text2); text-align: left;
+}
+.founder-entry small { color: var(--accent); }
+.founder-entry p { margin: 6px 0 0; line-height: 1.5; }
 
 /* Command bar */
 .cmd-box {

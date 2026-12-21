@@ -44,6 +44,11 @@ def test_bundled_application_resources():
 
     assert knowledge["count"] > 0
     assert founder["name"] == "Muhammad Farhan"
+    assert founder["location"] == "Lahore, Punjab, Pakistan"
+    assert "n8n" in founder["title"].lower()
+    assert founder["experience"]
+    assert founder["education"]
+    assert founder["certifications"]
     assert load_trained()["inverted"]
 
 
@@ -72,6 +77,16 @@ def test_safe_api_endpoints():
         assert client.get(route).status_code == 200, route
 
     assert client.post("/api/command", json={"command": "hello"}).status_code == 200
+
+
+def test_vision_status_reports_yolo_or_fallback():
+    client = app.test_client()
+    response = client.get("/api/vision/status")
+    assert response.status_code == 200
+    data = response.get_json()
+    assert data["opencv_installed"] is True
+    assert data["model"] in ("YOLO26n", "OpenCV Haar")
+    assert "detections" in data["state"]
 
 
 def test_power_actions_remain_disabled():
@@ -107,6 +122,34 @@ def test_pdf_upload_rejects_missing_file():
     response = client.post("/api/books/upload", data={}, content_type="multipart/form-data")
     assert response.status_code == 400
     assert "No file" in response.get_json()["error"]
+
+
+def test_pdf_upload_collision_creates_unique_filename(tmp_path, monkeypatch):
+    from illi_ai import app as app_module
+
+    monkeypatch.setattr(app_module, "BOOKS_DIR", tmp_path)
+    monkeypatch.setattr(
+        app_module,
+        "extract_pdf_text",
+        lambda _path: ([{"page": 1, "text": "Test PDF text"}], None),
+    )
+    client = app.test_client()
+
+    first = client.post(
+        "/api/books/upload",
+        data={"file": (io.BytesIO(b"%PDF-1.4 test"), "same.pdf")},
+        content_type="multipart/form-data",
+    )
+    second = client.post(
+        "/api/books/upload",
+        data={"file": (io.BytesIO(b"%PDF-1.4 test"), "same.pdf")},
+        content_type="multipart/form-data",
+    )
+
+    assert first.status_code == 201
+    assert second.status_code == 201
+    assert (tmp_path / "same.pdf").exists()
+    assert (tmp_path / "same_2.pdf").exists()
 
 
 def test_remote_access_requires_explicit_token(monkeypatch):

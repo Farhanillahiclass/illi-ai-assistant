@@ -46,10 +46,22 @@ def _check_runtime_dependencies() -> list[str]:
 def _run_startup_check() -> list[str]:
     problems = _check_supported_python()
     problems.extend(_check_runtime_dependencies())
-    if os.environ.get("ILLI_ALLOW_REMOTE") == "1" and not os.environ.get("ILLI_AUTH_TOKEN"):
-        problems.append(
-            "Remote dashboard mode is enabled but ILLI_AUTH_TOKEN is missing."
-        )
+    if os.environ.get("ILLI_ALLOW_REMOTE") == "1":
+        if not os.environ.get("ILLI_AUTH_TOKEN"):
+            problems.append(
+                "Remote dashboard mode is enabled but ILLI_AUTH_TOKEN is missing."
+            )
+        cert = os.environ.get("ILLI_TLS_CERT")
+        key = os.environ.get("ILLI_TLS_KEY")
+        if not cert or not key:
+            problems.append(
+                "Remote dashboard mode requires ILLI_TLS_CERT and ILLI_TLS_KEY."
+            )
+        else:
+            if not Path(cert).is_file():
+                problems.append("ILLI_TLS_CERT points to a missing file.")
+            if not Path(key).is_file():
+                problems.append("ILLI_TLS_KEY points to a missing file.")
     if not sys.platform.startswith("win") and sys.platform != "linux" and sys.platform != "darwin":
         problems.append(f"Unsupported operating system: {sys.platform}.")
     return problems

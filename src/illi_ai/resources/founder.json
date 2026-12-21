@@ -1,22 +1,27 @@
 {
   "name": "Muhammad Farhan",
-  "title": "AI & Machine Learning Student | MRS Researcher | Python & AI Developer",
+  "title": "n8n Automation Specialist | AI Workflow & LLM Agent Builder | Python/Django Developer",
+  "location": "Lahore, Punjab, Pakistan",
+  "email": "farhanmrsofficial@gmail.com",
   "roles": [
-    "MRS Researcher",
+    "n8n Automation Specialist",
+    "LLM Agent Builder",
     "AI & Machine Learning Student",
-    "Python Developer",
-    "AI & Automation Enthusiast"
+    "Junior Researcher at MRS",
+    "Python/Django Backend Developer"
   ],
+  "summary": "Automation-focused developer building n8n workflows, LLM agents, API integrations, and Python/Django applications. Experienced with Gmail-triggered lead routing, real-time AI chat, opportunity sourcing, inventory automation, REST APIs, and Google Workspace integrations.",
   "linkedin": "https://www.linkedin.com/in/muhammadfarhanmrs",
   "github": "https://github.com/Farhanillahiclass",
   "website": "https://mrsplatform.tech",
   "youtube": "https://www.youtube.com/@FarhanMRSDeveloper",
   "focus": [
+    "n8n Automation",
+    "LLM Agents",
+    "API Integrations",
     "Artificial Intelligence",
     "Machine Learning",
-    "Python",
-    "AI Agents",
-    "Automation",
+    "Python and Django",
     "Open-Source Software"
   ],
   "projects": [
@@ -24,7 +29,59 @@
     "Galaxy Classification (SDSS)",
     "Exoplanet Detection",
     "Quantum Star Simulation",
-    "CIVID Dataset"
+    "CIVID Dataset",
+    "AI-Powered Lead Router",
+    "Q&A AI Agent",
+    "Opportunity-Sourcing Pipeline",
+    "Building Material Store Automation"
   ],
-  "quote": "Building practical AI systems through software, research, and open-source innovation."
+  "experience": [
+    {
+      "role": "Junior Researcher",
+      "organization": "MRS",
+      "period": "May 2026 - Present",
+      "details": "Supports research and platform engineering, contributes astronomical data analysis and ML research, and manages technical programs."
+    },
+    {
+      "role": "Artificial Intelligence Intern",
+      "organization": "Decodelabs",
+      "period": "Jul 2026 - Aug 2026",
+      "details": "Built end-to-end machine learning pipelines and optimized statistical models across industry-level AI tracks."
+    },
+    {
+      "role": "Machine Learning Intern",
+      "organization": "Learn Depth",
+      "period": "Aug 2026 - Sep 2026",
+      "details": "Completed a mentor-led program covering preprocessing, supervised and unsupervised learning, model development, and evaluation."
+    },
+    {
+      "role": "Backend Developer",
+      "organization": "MRS",
+      "period": "Jun 2025 - Apr 2026",
+      "details": "Delivered Python/Django backend applications and REST APIs using PostgreSQL and SQLite."
+    }
+  ],
+  "education": [
+    {
+      "qualification": "Intermediate in Computer Science",
+      "institution": "PGC, Okara",
+      "period": "Jul 2026 - Present",
+      "details": "Computer Science and Statistics"
+    },
+    {
+      "qualification": "Matriculation",
+      "institution": "Grammar School System",
+      "period": "Apr 2024 - Aug 2026"
+    }
+  ],
+  "certifications": [
+    "n8n: No Code AI Agent Builder",
+    "Agents and Workflows",
+    "Build Your Own AI Agents on AWS",
+    "SkillQuest - Generative AI Literacy",
+    "Claude Code 101",
+    "Claude 101",
+    "Vista Equity Partners - AI in Action Job Simulation"
+  ],
+  "quote": "Building practical AI systems through automation, research, software, and open-source innovation."
 }

@@ -40,10 +40,13 @@ def test_startup_check_reports_supported_python(monkeypatch):
 def test_startup_check_rejects_remote_mode_without_token(monkeypatch):
     monkeypatch.setenv("ILLI_ALLOW_REMOTE", "1")
     monkeypatch.delenv("ILLI_AUTH_TOKEN", raising=False)
+    monkeypatch.delenv("ILLI_TLS_CERT", raising=False)
+    monkeypatch.delenv("ILLI_TLS_KEY", raising=False)
     monkeypatch.setattr(cli, "_check_supported_python", lambda: [])
     monkeypatch.setattr(cli, "_check_runtime_dependencies", lambda: [])
     problems = cli._run_startup_check()
     assert any("ILLI_AUTH_TOKEN" in problem for problem in problems)
+    assert any("ILLI_TLS_CERT" in problem for problem in problems)
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows shortcut integration test")

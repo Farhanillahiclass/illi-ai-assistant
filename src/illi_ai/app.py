@@ -49,6 +49,12 @@ except ImportError:
     except ImportError:
         HAS_PYPDF = False
 
+try:
+    import importlib.util
+    HAS_YOLO = importlib.util.find_spec("ultralytics") is not None
+except Exception:
+    HAS_YOLO = False
+
 PACKAGE_DIR = Path(__file__).resolve().parent
 RESOURCE_DIR = PACKAGE_DIR / "resources"
 BASE = Path(os.environ.get("ILLI_HOME", Path.home() / ".illi")).expanduser()
@@ -68,6 +74,9 @@ app.config.update(
     MAX_CONTENT_LENGTH=25 * 1024 * 1024,
     JSON_SORT_KEYS=False,
     SECRET_KEY=os.environ.get("ILLI_AUTH_TOKEN") or secrets.token_hex(32),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("ILLI_ALLOW_REMOTE") == "1",
 )
 app.logger.setLevel(logging.INFO)
 
@@ -306,11 +315,54 @@ def list_processes(limit=15):
 
 _vision_state = {
     "motion": False, "faces": 0, "running": False,
-    "last_check": None, "motion_events": 0, "error": None, "available": False
+    "last_check": None, "motion_events": 0, "error": None, "available": False,
+    "model": "YOLO26n" if HAS_YOLO else "OpenCV Haar",
+    "detections": []
 }
 _vision_lock = threading.Lock()
 _vision_stop = threading.Event()
 _vision_thread = None
+_yolo_model = None
+
+def _get_yolo_model():
+    global _yolo_model
+    if _yolo_model is not None:
+        return _yolo_model
+    if not HAS_YOLO:
+        return None
+    try:
+        from ultralytics import YOLO
+        bundled = Path(__file__).resolve().parent / "resources" / "yolo26n.pt"
+        weights = bundled if bundled.is_file() else "yolo26n.pt"
+        _yolo_model = YOLO(str(weights))
+        return _yolo_model
+    except Exception as exc:
+        with _vision_lock:
+            _vision_state["error"] = f"YOLO26 unavailable: {exc}"
+        return None
+
+def _detect_objects(frame):
+    model = _get_yolo_model()
+    if model is None:
+        return [], "Haar/OpenCV"
+    try:
+        result = model.predict(frame, imgsz=320, conf=0.35, verbose=False)[0]
+        names = getattr(result, "names", {}) or {}
+        detections = []
+        for box in getattr(result, "boxes", []) or []:
+            cls_id = int(box.cls.item())
+            confidence = float(box.conf.item())
+            x1, y1, x2, y2 = [float(v) for v in box.xyxy[0].tolist()]
+            detections.append({
+                "class": names.get(cls_id, str(cls_id)),
+                "confidence": round(confidence, 3),
+                "box": [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)]
+            })
+        return detections, "YOLO26n"
+    except Exception as exc:
+        with _vision_lock:
+            _vision_state["error"] = f"YOLO26 inference failed: {exc}"
+        return [], "Haar/OpenCV"
 
 def _get_cascade():
     if not HAS_CV2 or not hasattr(cv2, "CascadeClassifier"):
@@ -380,17 +432,28 @@ def vision_snapshot():
         cap.release()
         if not ret or frame is None:
             return {"available": False, "error": "Could not read frame"}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        cascade = _get_cascade()
-        faces = 0
-        if cascade is not None:
-            faces = len(cascade.detectMultiScale(gray, 1.1, 5, minSize=(30, 30)))
+        detections, model_name = _detect_objects(frame)
+        faces = sum(1 for item in detections if item["class"] == "person")
+        if not detections:
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            cascade = _get_cascade()
+            if cascade is not None:
+                faces = len(cascade.detectMultiScale(gray, 1.1, 5, minSize=(30, 30)))
         with _vision_lock:
             _vision_state["faces"] = faces
+            _vision_state["detections"] = detections
+            _vision_state["model"] = model_name
             _vision_state["last_check"] = now_iso()
             _vision_state["available"] = True
             _vision_state["error"] = None
-        return {"available": True, "faces_detected": faces, "frame_shape": list(frame.shape), "timestamp": now_iso()}
+        return {
+            "available": True,
+            "faces_detected": faces,
+            "detections": detections,
+            "model": model_name,
+            "frame_shape": list(frame.shape),
+            "timestamp": now_iso()
+        }
     except Exception as e:
         return {"available": False, "error": str(e)}
 
@@ -422,6 +485,7 @@ def _motion_loop():
             _vision_state["running"] = True
             _vision_state["available"] = True
             _vision_state["error"] = None
+        frame_index = 0
         while not _vision_stop.is_set():
             ret, frame = cap.read()
             if not ret:
@@ -435,15 +499,24 @@ def _motion_loop():
             motion_pixels = cv2.countNonZero(thresh)
             motion = motion_pixels > 5000  # sensitivity threshold
             faces = 0
-            if cascade is not None and motion:
+            detections = []
+            model_name = "YOLO26n" if HAS_YOLO else "OpenCV Haar"
+            if motion and HAS_YOLO and frame_index % 10 == 0:
+                detections, model_name = _detect_objects(frame)
+                faces = sum(1 for item in detections if item["class"] == "person")
+            elif cascade is not None and motion:
                 faces = len(cascade.detectMultiScale(gray, 1.2, 5, minSize=(40, 40)))
+                model_name = "OpenCV Haar"
             with _vision_lock:
                 if motion and not _vision_state["motion"]:
                     _vision_state["motion_events"] = _vision_state.get("motion_events", 0) + 1
                 _vision_state["motion"] = bool(motion)
                 _vision_state["faces"] = faces
+                _vision_state["detections"] = detections
+                _vision_state["model"] = model_name
                 _vision_state["last_check"] = now_iso()
             prev_gray = gray
+            frame_index += 1
             time.sleep(0.15)
         cap.release()
     except Exception as e:
@@ -783,7 +856,12 @@ def api_vision_snapshot():
 def api_vision_status():
     with _vision_lock:
         state = dict(_vision_state)
-    return jsonify({"opencv_installed": HAS_CV2, "state": state})
+    return jsonify({
+        "opencv_installed": HAS_CV2,
+        "yolo_installed": HAS_YOLO,
+        "model": "YOLO26n" if HAS_YOLO else "OpenCV Haar",
+        "state": state
+    })
 
 @app.route("/api/vision/motion/start", methods=["POST"])
 def api_vision_motion_start():
@@ -1420,6 +1498,17 @@ def api_books_upload():
     dest = (BOOKS_DIR / safe).resolve()
     if dest.parent != BOOKS_DIR.resolve():
         return jsonify({"error": "Unsafe filename."}), 400
+    if dest.exists():
+        stem = dest.stem
+        suffix = dest.suffix
+        collision_id = 2
+        while dest.exists():
+            candidate = f"{stem}_{collision_id}{suffix}"
+            dest = (BOOKS_DIR / candidate).resolve()
+            safe = candidate
+            collision_id += 1
+        if dest.parent != BOOKS_DIR.resolve():
+            return jsonify({"error": "Unsafe filename."}), 400
     try:
         f.save(str(dest))
     except OSError:
@@ -1428,6 +1517,12 @@ def api_books_upload():
         except OSError:
             pass
         return jsonify({"error": "Could not save the PDF to local storage."}), 500
+    if dest.stat().st_size > 20 * 1024 * 1024:
+        try:
+            dest.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return jsonify({"error": "PDF exceeds the 20 MB upload limit."}), 413
 
     chunks, err = extract_pdf_text(dest)
     if err:
@@ -1839,9 +1934,26 @@ def main():
                 "Refusing to expose the unauthenticated dashboard."
             )
         host = os.environ.get("ILLI_HOST", "127.0.0.1")
+        cert = os.environ.get("ILLI_TLS_CERT")
+        key = os.environ.get("ILLI_TLS_KEY")
+        if not cert or not key:
+            raise RuntimeError(
+                "Remote access requires ILLI_TLS_CERT and ILLI_TLS_KEY. "
+                "Refusing to start the dashboard over unencrypted HTTP."
+            )
+        if not Path(cert).is_file() or not Path(key).is_file():
+            raise RuntimeError("ILLI_TLS_CERT or ILLI_TLS_KEY points to a missing file.")
         print(f"  Remote access -> explicitly enabled on {host}:5000")
         print("  Remote access requires ILLI_AUTH_TOKEN.")
-    app.run(host=host, port=5000, debug=False, threaded=True)
+        app.run(
+            host=host,
+            port=5000,
+            debug=False,
+            threaded=True,
+            ssl_context=(cert, key),
+        )
+    else:
+        app.run(host=host, port=5000, debug=False, threaded=True)
 
 
 if __name__ == "__main__":

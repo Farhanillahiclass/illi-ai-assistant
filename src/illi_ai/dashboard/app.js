@@ -216,7 +216,16 @@ async function loadVisionStatus() {
   try {
     const s = await (await fetch(API + "/api/vision/status")).json();
     const el = document.getElementById("vision-result");
-    if (el) el.innerHTML = `<p style="color:var(--text2)">OpenCV installed: <strong>${s.opencv_installed?"Yes":"No — pip install opencv-python"}</strong></p>`;
+    if (el) {
+      const detections = (s.state?.detections || []).slice(0, 8).map(d =>
+        `<li>${esc(d.class)} (${Math.round((d.confidence || 0) * 100)}%)</li>`
+      ).join("");
+      el.innerHTML = `
+        <p style="color:var(--text2)">OpenCV installed: <strong>${s.opencv_installed ? "Yes" : "No — pip install opencv-python"}</strong></p>
+        <p style="color:var(--text2)">Vision model: <strong>${esc(s.model || "OpenCV Haar")}</strong></p>
+        ${detections ? `<ul class="founder-detail-list">${detections}</ul>` : "<p style=\"color:var(--text2)\">No model detections in the latest frame.</p>"}
+      `;
+    }
   } catch (_) {}
 }
 
@@ -401,6 +410,14 @@ async function loadFounder() {
     if (!el) return;
     const roles = (f.roles || []).map(r => `<li>${esc(r)}</li>`).join("");
     const tags = (f.focus || []).map(t => `<span>${esc(t)}</span>`).join("");
+    const projects = (f.projects || []).map(p => `<li>${esc(p)}</li>`).join("");
+    const experience = (f.experience || []).map(e =>
+      `<div class="founder-entry"><strong>${esc(e.role)}</strong> - ${esc(e.organization)}<br><small>${esc(e.period)}</small><p>${esc(e.details || "")}</p></div>`
+    ).join("");
+    const education = (f.education || []).map(e =>
+      `<div class="founder-entry"><strong>${esc(e.qualification)}</strong> - ${esc(e.institution)}<br><small>${esc(e.period)}</small>${e.details ? `<p>${esc(e.details)}</p>` : ""}</div>`
+    ).join("");
+    const certifications = (f.certifications || []).map(c => `<li>${esc(c)}</li>`).join("");
     el.innerHTML = `
       <div class="founder-card">
         <div class="founder-avatar">MF</div>
@@ -408,6 +425,7 @@ async function loadFounder() {
         <div class="founder-title">${esc(f.title || "")}</div>
         ${f.location ? `<div style="color:var(--text2);font-size:13px;margin-bottom:12px"><i class="fas fa-map-marker-alt"></i> ${esc(f.location)}</div>` : ""}
         <ul class="founder-roles">${roles}</ul>
+        ${f.summary ? `<div class="founder-summary">${esc(f.summary)}</div>` : ""}
         <div class="founder-links">
           ${f.linkedin ? `<a href="${f.linkedin}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ""}
           ${f.github ? `<a href="${f.github}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>` : ""}
@@ -417,6 +435,10 @@ async function loadFounder() {
         </div>
         <div class="founder-quote">"${esc(f.quote || "")}"</div>
         <div class="founder-tags">${tags}</div>
+        ${projects ? `<h3 class="founder-section-title">Projects</h3><ul class="founder-detail-list">${projects}</ul>` : ""}
+        ${experience ? `<h3 class="founder-section-title">Experience</h3>${experience}` : ""}
+        ${education ? `<h3 class="founder-section-title">Education</h3>${education}` : ""}
+        ${certifications ? `<h3 class="founder-section-title">Certifications</h3><ul class="founder-detail-list">${certifications}</ul>` : ""}
       </div>`;
   } catch (e) {
     document.getElementById("founder-content").innerHTML = "<div class='loading'>Could not load founder profile</div>";

@@ -41,6 +41,9 @@ test = [
   "build>=1,<2",
   "twine>=5,<8",
 ]
+vision = [
+  "ultralytics>=8.4,<9",
+]
 installer = [
   "pyinstaller>=6.10,<7",
 ]
@@ -63,4 +66,4 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-illi_ai = ["dashboard/*.html", "dashboard/*.css", "dashboard/*.js", "resources/*.json", "resources/*.ico"]
+illi_ai = ["dashboard/*.html", "dashboard/*.css", "dashboard/*.js", "resources/*.json", "resources/*.ico", "resources/*.pt"]

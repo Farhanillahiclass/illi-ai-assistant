@@ -33,6 +33,16 @@ The Python/Flask application serves a dashboard on your own computer. It stores 
 
 Feature availability depends on the operating system, permissions, installed dependencies, hardware, and network access. The included intent/FAQ data is not a foundation-model training set.
 
+### Optional YOLO26n vision
+
+Install the optional vision extra to enable Ultralytics YOLO26n object and person detection:
+
+```console
+pip install "illi-ai-professional[vision]"
+```
+
+The nano checkpoint is bundled with the package. OpenCV motion and face detection remain available as fallbacks.
+
 ## Screenshots
 
 No screenshots are included because verified application captures are not currently available in the repository.
