@@ -6,7 +6,10 @@ Release candidate status: **READY FOR USER REVIEW**
 
 PyPI upload status: **NOT PERFORMED**
 
-GitHub release asset upload status: **PENDING EXPLICIT RELEASE APPROVAL**
+GitHub release asset upload status: **PUBLISHED**
+GitHub Release: https://github.com/Farhanillahiclass/illi-ai-assistant/releases/tag/v1.2.8
+PyPI upload status: **PUBLISHED**
+PyPI: https://pypi.org/project/illi-ai-professional/1.2.8/
 
 ## Repository state
 
