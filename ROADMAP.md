@@ -2,7 +2,7 @@
 
 ## Completed
 
-- Version 1.2.7 local Flask dashboard and `illi-ai` / `illi` / `python -m illi_ai` entry points.
+- Version 1.2.7/1.2.8 source improvements for the local Flask dashboard and `illi-ai` / `illi` / `python -m illi_ai` entry points.
 - Local JSON-backed tasks, habits, goals, health, notes, memory, settings, and briefing data.
 - Bundled intent/FAQ handling and local knowledge resources.
 - PDF upload and local book text indexing.
@@ -11,6 +11,8 @@
 - Prepared 64-bit Windows 10/11 installer workflow.
 - `illi-ai --check` startup diagnostics.
 - Modern GitHub issue forms and cross-platform CI.
+- CV-derived Founder profile and optional YOLO26n vision support.
+- TLS requirements for explicitly enabled remote access.
 
 ## In progress
 

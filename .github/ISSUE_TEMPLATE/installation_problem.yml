@@ -3,6 +3,11 @@ description: Get help with installation or startup
 title: "[Installation]: "
 labels: ["installation", "help wanted"]
 body:
+  - type: textarea
+    id: privacy_reminder
+    attributes:
+      label: Privacy reminder
+      description: Never include API keys, passwords, authentication tokens, private personal information, or sensitive logs.
   - type: dropdown
     id: method
     attributes:

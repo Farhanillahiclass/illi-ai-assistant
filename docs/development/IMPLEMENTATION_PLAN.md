@@ -6,7 +6,7 @@
 - Bundled intent/FAQ knowledge and PDF book indexing.
 - Local system monitoring and optional camera/media/application integrations.
 - The `illi-ai-professional` PyPI package, `illi-ai` and `illi` commands, and `python -m illi_ai`.
-- The current Windows installer, Desktop/Start Menu shortcuts, and release version `1.2.7`.
+- The current Windows installer, Desktop/Start Menu shortcuts, and release-candidate version `1.2.8`.
 
 ## Phase order
 

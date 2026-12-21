@@ -1,33 +1,102 @@
-# Contributing to ILLI
+# Contributing to ILLI AI
 
-## Before you start
+## Ways to contribute
 
-- Use Python 3.10, 3.11, or 3.12.
-- Preserve existing functionality and package name `illi-ai-professional`.
-- Never commit runtime data, API keys, passwords, tokens, or personal files.
-- Use issue templates for bugs, installation problems, feature requests, and improvements.
+- Fix reproducible bugs
+- Improve tests and documentation
+- Improve Windows or cross-platform behavior
+- Review security and privacy behavior
+- Propose scoped features
 
-## Development setup
+Use GitHub Issues for actionable bugs and feature requests. Use GitHub Discussions for open-ended questions and community conversation once Discussions is enabled.
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for Windows, macOS, and Linux commands.
+## Fork and clone
 
 ```console
-python -m venv .venv
-# Activate .venv using the platform-specific command
-python -m pip install -e ".[test]"
-python -m pytest -q
+git clone https://github.com/<your-user>/illi-ai-assistant.git
+cd illi-ai-assistant
+git remote add upstream https://github.com/Farhanillahiclass/illi-ai-assistant.git
 ```
 
-## Change expectations
+## Development environment
 
-- Add or update pytest coverage for behavior changes.
-- Keep Flask endpoints local by default.
-- Validate external input and reject unsafe file names or process arguments.
-- Update README, relevant docs, and CHANGELOG entries for user-visible changes.
-- Run `illi-ai --check` and the focused tests before opening a pull request.
+Windows PowerShell:
 
-## Reporting
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[test]"
+illi-ai --check
+```
 
-- Bug reports: use the Bug report form.
-- Installation failures: use the Installation problem form.
-- Security vulnerabilities: use the private security-advisory process, not a public issue.
+macOS/Linux:
+
+```console
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[test]"
+illi-ai --check
+```
+
+## Run ILLI and tests
+
+```console
+illi-ai
+python -m pytest -v
+python -m pip check
+python -m compileall .
+```
+
+Set `ILLI_HOME` to a temporary directory for test or development isolation.
+
+## Create a branch
+
+```console
+git switch -c fix/short-description
+```
+
+Use names such as `fix/`, `feature/`, `docs/`, or `test/`.
+
+## Code expectations
+
+- Preserve existing behavior and backward compatibility.
+- Keep local access as the default.
+- Add pytest coverage for bug fixes and new behavior.
+- Validate filenames, JSON input, API input, uploads, and environment variables.
+- Do not log tokens, secrets, personal notes, or uploaded document contents.
+- Update README, CHANGELOG, and relevant docs for user-visible changes.
+
+## Commit conventions
+
+Use concise conventional-style summaries:
+
+```text
+fix: prevent PDF filename overwrites
+docs: improve Windows installation guide
+test: add remote authentication coverage
+feat: add optional YOLO vision detection
+```
+
+## Submit a pull request
+
+1. Keep the change focused.
+2. Run the relevant tests and full suite.
+3. Complete the pull request checklist.
+4. Link a related issue or explain why no issue exists.
+5. Submit against `main`.
+
+Pull requests should not include virtual environments, build outputs, personal runtime data, API keys, credentials, logs, databases, or temporary files.
+
+## Bug reports and feature proposals
+
+- Use the Bug report template for reproducible defects.
+- Use the Installation problem template for setup failures.
+- Use the Feature request template for scoped product ideas.
+- Discuss broad or uncertain ideas before a large implementation.
+- Never place credentials or sensitive logs in public issues.
+
+## Security
+
+Report vulnerabilities privately through the repository's GitHub Security Advisory process. Do not create public exploit details or public security issues.

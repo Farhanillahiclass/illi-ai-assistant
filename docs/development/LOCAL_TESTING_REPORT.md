@@ -2,7 +2,7 @@
 
 ## Summary
 
-- Repository status: PASS - synchronized from GitHub v1.2.7
+- Repository status: PASS - release-candidate work prepared for v1.2.8
 - Local environment: PASS - Python 3.12.13, Windows, existing project virtual environment
 - Test suite: PASS - 21/21 pytest tests
 - Package build: PASS - wheel and source distribution built

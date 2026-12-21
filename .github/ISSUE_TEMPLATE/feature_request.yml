@@ -43,6 +43,16 @@ body:
     attributes:
       label: Screenshots or references
       description: Optional links or images.
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Suggested implementation
+      description: Optional technical approach or architecture idea.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional alternatives and why this approach may be preferable.
   - type: checkboxes
     id: contribution
     attributes:

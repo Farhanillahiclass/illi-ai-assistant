@@ -1,8 +1,8 @@
-# ILLI AI 1.2.7 — Windows Installer
+# ILLI AI 1.2.8 — Windows Installer
 
 ## Status
 
-Prepared for the 1.2.7 release. The installer binary and Windows validation for this patch release are pending on Windows hardware.
+Prepared for the 1.2.8 release candidate. The installer binary and Windows validation are pending on Windows hardware.
 
 ## Installation
 
@@ -20,10 +20,10 @@ Prepared for the 1.2.7 release. The installer binary and Windows validation for 
 
 ## Local validation
 
-Run `BUILD_AND_TEST_WINDOWS_INSTALLER.bat` on Windows 10 or 11 x64 after Inno Setup 6 or 7 is installed. The script builds, installs, launches, validates, uninstalls, and reinstalls an isolated 1.2.7 installer.
+Run `BUILD_AND_TEST_WINDOWS_INSTALLER.bat` on Windows 10 or 11 x64 after Inno Setup 6 or 7 is installed. The script builds, installs, launches, validates, uninstalls, and reinstalls an isolated 1.2.8 installer.
 
-The 1.2.6 installer was previously built and tested locally on Windows 11 x64. It must not be reused as a 1.2.7 release artifact.
+The 1.2.6 installer was previously built and tested locally on Windows 11 x64. It must not be reused as a 1.2.8 release artifact.
 
 ## Build output
 
-`dist\installer\ILLI-AI-Setup-1.2.7.exe` (generated locally; not committed until a validated Windows build exists).
+`dist\installer\ILLI-AI-Setup-1.2.8.exe` (generated locally; not committed until a validated Windows build exists).

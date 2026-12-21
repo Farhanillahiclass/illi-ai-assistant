@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The maintained code and latest PyPI release are `1.2.7`. Older releases receive fixes only when practical and should be upgraded to the latest release.
+The maintained release-candidate code is `1.2.8`. The latest public PyPI release is currently `1.2.6` until the next package is explicitly approved and uploaded.
 
 ## Reporting vulnerabilities
 
@@ -16,7 +16,7 @@ Include a clear impact description, reproduction steps, affected version, and su
 - Flask debug mode is disabled.
 - Runtime data is stored under `ILLI_HOME` or `~/.illi` and is not encrypted; protect the operating-system account and disk.
 - Never commit `.env`, API keys, passwords, tokens, or personal JSON runtime data.
-- PDF uploads are limited to 25 MB and filenames are sanitized.
+- PDF uploads are limited to 20 MB and filenames are sanitized.
 - Optional remote access is disabled unless `ILLI_ALLOW_REMOTE=1` is set and `ILLI_AUTH_TOKEN` provides a bearer token.
 - Remote access is intended only for a trusted network and should be protected by a firewall or reverse proxy.
 - Local desktop launch actions use an allowlist instead of accepting arbitrary shell commands.

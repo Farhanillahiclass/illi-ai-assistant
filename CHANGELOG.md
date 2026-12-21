@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.8 - Release candidate
+
+- Added CV-derived Founder profile information and expanded Founder dashboard rendering.
+- Added optional Ultralytics YOLO26n vision object/person detection with OpenCV fallback.
+- Bundled `yolo26n.pt` in the package and added the `vision` package extra.
+- Added collision-safe PDF filenames and an explicit 20 MB upload limit.
+- Required TLS certificate and key paths for explicitly enabled remote access.
+- Improved session-cookie security and remote-mode startup checks.
+- Expanded open-source documentation and GitHub community templates.
+
 ## 1.2.7 - 2026-12-21
 
 - Added `illi-ai --check` startup diagnostics for Python and dependencies.

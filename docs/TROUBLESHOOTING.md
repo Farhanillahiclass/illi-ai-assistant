@@ -47,7 +47,7 @@ ILLI seeds missing runtime files and uses safe defaults for invalid JSON. Back u
 
 ## PDF upload fails
 
-- Use a text-readable PDF under 25 MB.
+- Use a text-readable PDF under 20 MB.
 - Scanned PDFs require OCR and are not automatically extracted.
 - Check that `pypdf` is installed:
 

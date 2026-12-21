@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-and-publish:
-    name: Build and publish 1.2.7
+    name: Build and publish 1.2.8
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v1.2.7
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

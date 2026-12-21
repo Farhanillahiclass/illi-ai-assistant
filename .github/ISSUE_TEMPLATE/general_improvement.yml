@@ -4,6 +4,11 @@ title: "[Improvement]: "
 labels: ["documentation", "enhancement"]
 body:
   - type: textarea
+    id: privacy_reminder
+    attributes:
+      label: Privacy reminder
+      description: Never include API keys, passwords, authentication tokens, private personal information, or sensitive logs.
+  - type: textarea
     id: proposal
     attributes:
       label: Proposed improvement

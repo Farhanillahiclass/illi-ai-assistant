@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ILLI AI v1.2.7 — Local Personal Assistant
+ILLI AI v1.2.8 — Local Personal Assistant
 Created by Muhammad Farhan
 
 All major features implemented for local use.
@@ -68,7 +68,7 @@ BOOKS_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__, static_folder=str(DASHBOARD), static_url_path="")
 app.config.update(
-    MAX_CONTENT_LENGTH=25 * 1024 * 1024,
+    MAX_CONTENT_LENGTH=20 * 1024 * 1024,
     JSON_SORT_KEYS=False,
     SECRET_KEY=os.environ.get("ILLI_AUTH_TOKEN") or secrets.token_hex(32),
     SESSION_COOKIE_HTTPONLY=True,
@@ -99,7 +99,7 @@ def enforce_optional_remote_auth():
 
 @app.errorhandler(413)
 def request_too_large(_error):
-    return jsonify({"error": "Upload exceeds the 25 MB limit."}), 413
+    return jsonify({"error": "Upload exceeds the 20 MB limit."}), 413
 
 
 @app.errorhandler(400)
@@ -632,7 +632,7 @@ def api_status():
     mem = load_json(F_MEMORY)
     tasks = load_json(F_TASKS, [])
     return jsonify({
-        "name": "ILLI AI", "version": "1.2.7", "creator": "Muhammad Farhan",
+        "name": "ILLI AI", "version": "1.2.8", "creator": "Muhammad Farhan",
         "status": "online", "mode": "fully local",
         "user_name": mem.get("user_name") or "Farhan",
         "greeting": greeting(),
@@ -1912,7 +1912,7 @@ def api_research():
 
 if __name__ == "__main__":
     print("=" * 58)
-    print("  ILLI AI v1.2.7 — Local Personal Assistant")
+    print("  ILLI AI v1.2.8 — Local Personal Assistant")
     print("  Created by Muhammad Farhan")
     print("=" * 58)
     print(f"  psutil  : {'OK' if HAS_PSUTIL else 'missing (pip install psutil)'}")
