@@ -51,6 +51,8 @@ RUN_ALL_TESTS.bat
 
 This script performs syntax, pytest, package build, wheel/sdist installation, CLI smoke, and Windows shortcut checks where supported.
 
+For PyPI OIDC setup and release publishing, see [Trusted Publishing](TRUSTED_PUBLISHING.md).
+
 ## Quality expectations
 
 - Add pytest coverage for changed routes and error paths.

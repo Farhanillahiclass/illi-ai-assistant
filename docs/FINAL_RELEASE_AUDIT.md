@@ -2,21 +2,21 @@
 
 ## Audit status
 
-Release candidate status: **READY FOR USER REVIEW**
+Release status: **PUBLISHED**
 
-PyPI upload status: **NOT PERFORMED**
+PyPI upload status: **PUBLISHED** - https://pypi.org/project/illi-ai-professional/1.2.8/
 
 GitHub release asset upload status: **PUBLISHED**
 GitHub Release: https://github.com/Farhanillahiclass/illi-ai-assistant/releases/tag/v1.2.8
-PyPI upload status: **PUBLISHED**
-PyPI: https://pypi.org/project/illi-ai-professional/1.2.8/
+
+The v1.2.8 GitHub Actions Trusted Publishing attempt failed due to a PyPI publisher-claim mismatch. The package was successfully published separately using Twine; see [Trusted Publishing](TRUSTED_PUBLISHING.md) for the verified claims and the future-release configuration.
 
 ## Repository state
 
 - The local `main` branch previously contained verified commit `1f9642a`.
 - The latest PyPI package is currently 1.2.6.
 - GitHub already contains a v1.2.7 tag and release, but no 1.2.7 package distribution was found on PyPI.
-- Because the latest verified code includes user-profile, YOLO26n, security, and upload changes, this audit prepares 1.2.8 instead of reusing or overwriting 1.2.7.
+- The release was prepared as 1.2.8 because the latest verified code included user-profile, YOLO26n, security, and upload changes; the existing 1.2.7 release was not reused or overwritten.
 - GitHub Discussions are not enabled in repository settings.
 
 ## Package and source cleanup
@@ -91,5 +91,5 @@ The repository configuration does not enable GitHub Discussions; this requires r
 - No real certificate was used to validate HTTPS remote mode.
 - The standalone Windows installer was not rebuilt or published for 1.2.8.
 - GitHub Discussions are disabled and cannot be enabled from code.
-- GitHub and PyPI release assets remain unuploaded pending explicit user approval.
-- `1.2.7` remains an existing GitHub tag/release and must not be overwritten or reused for 1.2.8.
+- The GitHub Actions run for v1.2.8 remains a historical failed deployment attempt; do not rerun its upload job because v1.2.8 is already published.
+- The existing `1.2.7` GitHub tag/release was not overwritten or reused for 1.2.8.
