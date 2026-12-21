@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Farhanillahiclass/illi-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Farhanillahiclass/illi-ai-assistant/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Farhanillahiclass/illi-ai-assistant)](https://github.com/Farhanillahiclass/illi-ai-assistant/releases)
-[![PyPI version](https://img.shields.io/pypi/v/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
+[![PyPI version](https://img.shields.io/pypi/v/illi-ai-professional?label=PyPI&cacheSeconds=300)](https://pypi.org/project/illi-ai-professional/)
 [![Python](https://img.shields.io/pypi/pyversions/illi-ai-professional)](https://pypi.org/project/illi-ai-professional/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
