@@ -110,7 +110,7 @@ def installed_distribution_checks(
         "from illi_ai.app import app, load_trained; "
         "client = app.test_client(); "
         "assert client.get('/').status_code == 200; "
-        "assert client.get('/api/status').json['version'] == '1.2.6'; "
+        "assert client.get('/api/status').json['version'] == '1.2.7'; "
         "assert client.get('/api/knowledge').json['count'] > 0; "
         "assert client.get('/api/founder').json['name'] == 'Muhammad Farhan'; "
         "assert load_trained()['inverted']; "

@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys
+import io
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -80,3 +81,74 @@ def test_power_actions_remain_disabled():
 
     assert response.status_code == 400
     assert response.get_json()["ok"] is False
+
+
+def test_invalid_json_configuration_falls_back(tmp_path, monkeypatch):
+    from illi_ai import app as app_module
+
+    invalid = tmp_path / "invalid.json"
+    invalid.write_text("{not valid json", encoding="utf-8")
+    assert app_module.load_json(invalid, {"safe": True}) == {"safe": True}
+
+
+def test_pdf_upload_rejects_non_pdf():
+    client = app.test_client()
+    response = client.post(
+        "/api/books/upload",
+        data={"file": (io.BytesIO(b"not a pdf"), "notes.txt")},
+        content_type="multipart/form-data",
+    )
+    assert response.status_code == 400
+    assert "PDF" in response.get_json()["error"]
+
+
+def test_pdf_upload_rejects_missing_file():
+    client = app.test_client()
+    response = client.post("/api/books/upload", data={}, content_type="multipart/form-data")
+    assert response.status_code == 400
+    assert "No file" in response.get_json()["error"]
+
+
+def test_remote_access_requires_explicit_token(monkeypatch):
+    monkeypatch.setenv("ILLI_ALLOW_REMOTE", "1")
+    monkeypatch.delenv("ILLI_AUTH_TOKEN", raising=False)
+    client = app.test_client()
+    assert client.get("/api/status").status_code == 403
+
+
+def test_remote_access_accepts_bearer_token(monkeypatch):
+    monkeypatch.setenv("ILLI_ALLOW_REMOTE", "1")
+    monkeypatch.setenv("ILLI_AUTH_TOKEN", "test-token")
+    client = app.test_client()
+    assert client.get("/api/status").status_code == 401
+    response = client.get(
+        "/api/status",
+        headers={"Authorization": "Bearer test-token"},
+    )
+    assert response.status_code == 200
+
+
+def test_remote_access_accepts_login_session(monkeypatch):
+    monkeypatch.setenv("ILLI_ALLOW_REMOTE", "1")
+    monkeypatch.setenv("ILLI_AUTH_TOKEN", "test-token")
+    client = app.test_client()
+    login = client.post("/api/auth/login", json={"token": "test-token"})
+    assert login.status_code == 200
+    assert client.get("/api/status").status_code == 200
+
+
+def test_remote_access_rejects_unicode_token_without_crash(monkeypatch):
+    monkeypatch.setenv("ILLI_ALLOW_REMOTE", "1")
+    monkeypatch.setenv("ILLI_AUTH_TOKEN", "test-token")
+    client = app.test_client()
+    login = client.post("/api/auth/login", json={"token": "ü"})
+    assert login.status_code == 401
+
+
+def test_system_status_handles_missing_battery(monkeypatch):
+    from illi_ai import app as app_module
+
+    monkeypatch.setattr(app_module.psutil, "sensors_battery", lambda: (_ for _ in ()).throw(FileNotFoundError()))
+    status = app_module.system_status()
+    assert status["available"] is True
+    assert status["battery"] == {"percent": None, "plugged": None}

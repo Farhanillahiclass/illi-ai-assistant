@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ILLI AI v1.2.6 — Local Personal Assistant
+ILLI AI v1.2.7 — Local Personal Assistant
 Created by Muhammad Farhan
 
 All major features implemented for local use.
@@ -8,7 +8,7 @@ Run:  python app.py
 Open: http://127.0.0.1:5000
 """
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, session
 from pathlib import Path
 from datetime import datetime, timedelta
 import json
@@ -19,6 +19,10 @@ import webbrowser
 import shutil
 import threading
 import time
+import logging
+import hmac
+import secrets
+from werkzeug.utils import secure_filename
 
 # ── Optional dependencies ────────────────────
 try:
@@ -57,6 +61,41 @@ KNOWLEDGE_DIR.mkdir(exist_ok=True)
 BOOKS_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__, static_folder=str(DASHBOARD), static_url_path="")
+app.config.update(
+    MAX_CONTENT_LENGTH=25 * 1024 * 1024,
+    JSON_SORT_KEYS=False,
+    SECRET_KEY=os.environ.get("ILLI_AUTH_TOKEN") or secrets.token_hex(32),
+)
+app.logger.setLevel(logging.INFO)
+
+
+@app.before_request
+def enforce_optional_remote_auth():
+    if os.environ.get("ILLI_ALLOW_REMOTE") != "1":
+        return None
+    expected = os.environ.get("ILLI_AUTH_TOKEN")
+    if not expected:
+        return jsonify({"error": "Remote access is disabled until ILLI_AUTH_TOKEN is configured."}), 403
+    if request.endpoint == "api_auth_login":
+        return None
+    if not request.path.startswith("/api/"):
+        return None
+    if session.get("illi_authenticated") is True:
+        return None
+    supplied = request.headers.get("Authorization", "")
+    if not hmac.compare_digest(supplied.encode("utf-8"), f"Bearer {expected}".encode("utf-8")):
+        return jsonify({"error": "Authentication required."}), 401
+    return None
+
+
+@app.errorhandler(413)
+def request_too_large(_error):
+    return jsonify({"error": "Upload exceeds the 25 MB limit."}), 413
+
+
+@app.errorhandler(400)
+def bad_request(_error):
+    return jsonify({"error": "Invalid request format."}), 400
 
 # ══════════════════════════════════════════════
 #  Helpers
@@ -67,8 +106,8 @@ def load_json(path, default=None):
         try:
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError) as exc:
+            app.logger.warning("Could not read %s: %s. Using safe defaults.", path.name, exc)
     return default if default is not None else {}
 
 def save_json(path, data):
@@ -221,7 +260,10 @@ def system_status():
     cpu = psutil.cpu_percent(interval=0.2)
     mem = psutil.virtual_memory()
     disk = psutil.disk_usage("/")
-    bat = psutil.sensors_battery()
+    try:
+        bat = psutil.sensors_battery()
+    except (AttributeError, OSError):
+        bat = None
     battery = {"percent": None, "plugged": None}
     if bat:
         battery = {"percent": bat.percent, "plugged": bat.power_plugged}
@@ -498,12 +540,26 @@ def static_proxy(path):
 #  API — Core
 # ══════════════════════════════════════════════
 
+@app.route("/api/auth/login", methods=["POST"])
+def api_auth_login():
+    if os.environ.get("ILLI_ALLOW_REMOTE") != "1":
+        return jsonify({"ok": True, "mode": "local"})
+    expected = os.environ.get("ILLI_AUTH_TOKEN")
+    data = request.get_json(silent=True) or {}
+    supplied = data.get("token") or request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    if not expected or not hmac.compare_digest(str(supplied).encode("utf-8"), expected.encode("utf-8")):
+        return jsonify({"error": "Invalid authentication token."}), 401
+    session.clear()
+    session["illi_authenticated"] = True
+    return jsonify({"ok": True, "mode": "remote"})
+
+
 @app.route("/api/status")
 def api_status():
     mem = load_json(F_MEMORY)
     tasks = load_json(F_TASKS, [])
     return jsonify({
-        "name": "ILLI AI", "version": "1.2.6", "creator": "Muhammad Farhan",
+        "name": "ILLI AI", "version": "1.2.7", "creator": "Muhammad Farhan",
         "status": "online", "mode": "fully local",
         "user_name": mem.get("user_name") or "Farhan",
         "greeting": greeting(),
@@ -1350,15 +1406,37 @@ def api_books_upload():
     name = f.filename
     if not name.lower().endswith(".pdf"):
         return jsonify({"error": "Only PDF files are supported"}), 400
+    if len(name) > 120:
+        return jsonify({"error": "Filename is too long."}), 400
 
-    safe = "".join(c if c.isalnum() or c in "._- " else "_" for c in name)[:80]
-    dest = BOOKS_DIR / safe
-    f.save(str(dest))
+    safe = secure_filename(name)
+    if not safe:
+        return jsonify({"error": "Filename is not usable."}), 400
+    safe = safe[:80]
+    dest = (BOOKS_DIR / safe).resolve()
+    if dest.parent != BOOKS_DIR.resolve():
+        return jsonify({"error": "Unsafe filename."}), 400
+    try:
+        f.save(str(dest))
+    except OSError:
+        try:
+            dest.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return jsonify({"error": "Could not save the PDF to local storage."}), 500
 
     chunks, err = extract_pdf_text(dest)
     if err:
+        try:
+            dest.unlink(missing_ok=True)
+        except OSError:
+            pass
         return jsonify({"error": err, "saved_file": safe, "hint": "pip install pypdf"}), 500
     if not chunks:
+        try:
+            dest.unlink(missing_ok=True)
+        except OSError:
+            pass
         return jsonify({"error": "No extractable text (scanned PDF needs OCR)", "saved_file": safe}), 400
 
     books = load_books_index()
@@ -1525,8 +1603,14 @@ def open_app(name: str):
             if cmd.startswith("ms-settings"):
                 os.startfile(cmd)
             else:
-                # start "" app  — works for most installed apps
-                subprocess.Popen(f'start "" "{cmd}"', shell=True)
+                allowed_commands = {
+                    "chrome", "msedge", "firefox", "notepad", "calc", "explorer",
+                    "cmd", "powershell", "code", "spotify", "winword", "excel",
+                    "powerpnt", "mspaint",
+                }
+                if cmd not in allowed_commands:
+                    return {"ok": False, "error": "App is not in the supported launch allowlist", "app": name}
+                subprocess.Popen([cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             return {"ok": True, "app": name, "cmd": cmd, "method": "start"}
         elif system == "Darwin":
             subprocess.Popen(["open", "-a", name])
@@ -1733,7 +1817,7 @@ def api_research():
 
 if __name__ == "__main__":
     print("=" * 58)
-    print("  ILLI AI v1.2.6 — Local Personal Assistant")
+    print("  ILLI AI v1.2.7 — Local Personal Assistant")
     print("  Created by Muhammad Farhan")
     print("=" * 58)
     print(f"  psutil  : {'OK' if HAS_PSUTIL else 'missing (pip install psutil)'}")
@@ -1743,4 +1827,14 @@ if __name__ == "__main__":
     print("  All data stays local.")
     print("  Press Ctrl+C to stop.")
     print()
-    app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)
+    host = "127.0.0.1"
+    if os.environ.get("ILLI_ALLOW_REMOTE") == "1":
+        if not os.environ.get("ILLI_AUTH_TOKEN"):
+            raise RuntimeError(
+                "ILLI_ALLOW_REMOTE=1 requires ILLI_AUTH_TOKEN. "
+                "Refusing to expose the unauthenticated dashboard."
+            )
+        host = os.environ.get("ILLI_HOST", "127.0.0.1")
+        print(f"  Remote access -> explicitly enabled on {host}:5000")
+        print("  Remote access requires ILLI_AUTH_TOKEN.")
+    app.run(host=host, port=5000, debug=False, threaded=True)

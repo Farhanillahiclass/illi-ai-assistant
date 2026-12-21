@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest a feature or improvement for ILLI AI
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Feature title
+      description: A short, specific name for the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem does this solve, or what workflow should become possible?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like ILLI AI to provide.
+    validations:
+      required: true
+  - type: textarea
+    id: benefits
+    attributes:
+      label: Expected benefits
+      description: Who benefits and what improves?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Example workflow
+      placeholder: "1. Start ILLI AI\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Screenshots or references
+      description: Optional links or images.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to help test or implement this feature.

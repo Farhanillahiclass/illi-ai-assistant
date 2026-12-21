@@ -4,6 +4,25 @@
  */
 const API = "";
 
+const _illiNativeFetch = window.fetch.bind(window);
+window.fetch = async (url, options = {}) => {
+  let response = await _illiNativeFetch(url, options);
+  if (response.status === 401 && String(url).startsWith(API + "/api/")) {
+    const token = window.prompt("Enter the ILLI AI remote access token:");
+    if (token) {
+      const login = await _illiNativeFetch(API + "/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+      if (login.ok) {
+        response = await _illiNativeFetch(url, options);
+      }
+    }
+  }
+  return response;
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   initNav(); initTime(); initMenu(); initAllUI();
   initSphere3D();

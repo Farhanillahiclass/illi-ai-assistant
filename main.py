@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Illi — Personal AI Assistant
+ILLI AI — Local Personal Assistant
 Created by Muhammad Farhan
 
 Run: python main.py
@@ -19,7 +19,7 @@ from modules.islamic_tools import IslamicTools
 
 def main():
     print("=" * 52)
-    print("  Illi — Advanced Personal AI Assistant")
+    print("  ILLI AI — Local Personal Assistant")
     print("  Created by Muhammad Farhan")
     print("=" * 52)
     print()
@@ -57,8 +57,8 @@ def main():
     tasks = TaskManager()
     print(f"  Pending Tasks: {len(tasks.list_pending())}")
     print()
-    print("  Dashboard → open dashboard/index.html in browser")
-    print("  All data stays local. Privacy first.")
+    print("  Web dashboard → run `illi-ai` or `python -m illi_ai`")
+    print("  This terminal overview writes its helper memory to the checkout.")
     print()
     print("  BarakAllahu feek. Ready to assist InshaAllah.")
 
