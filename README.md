@@ -1,3 +1,7 @@
+<p align="center"><img src="./portfolio-visuals/readme-cover.svg" alt="ILLI AI — Offline-First Personal Assistant project visual" width="100%"></p>
+
+<p align="center"><a href="https://github.com/Farhanillahiclass/farhan-ai-engineering-portfolio/blob/main/projects/candidates/illi-ai/README.md">Portfolio case study</a> · <a href="https://youtu.be/vnCPb6D8FA0">Watch demo</a> · <a href="https://github.com/Farhanillahiclass/illi-ai-assistant">Canonical source repository</a></p>
+
 # ILLI AI 1.2.8
 
 **A local-first personal assistant with a Flask dashboard, productivity tools, system monitoring, knowledge features, and optional desktop integrations.**
