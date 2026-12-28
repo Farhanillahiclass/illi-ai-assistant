@@ -2,6 +2,8 @@
 
 # ILLI AI 1.2.8
 
+<p align="center"><a href="https://github.com/Farhanillahiclass/illi-ai-assistant/stargazers"><img src="https://img.shields.io/github/stars/Farhanillahiclass/illi-ai-assistant?style=for-the-badge&logo=github&label=Star%20this%20repo" alt="Star this repository"></a> <a href="https://github.com/Farhanillahiclass"><img src="https://img.shields.io/github/followers/Farhanillahiclass?style=for-the-badge&logo=github&label=Follow%20Farhan" alt="Follow Farhan"></a></p>
+
 **A local-first personal assistant with a Flask dashboard, productivity tools, system monitoring, knowledge features, and optional desktop integrations.**
 
 [![CI](https://github.com/Farhanillahiclass/illi-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Farhanillahiclass/illi-ai-assistant/actions/workflows/ci.yml)
