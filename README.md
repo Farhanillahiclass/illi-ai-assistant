@@ -230,3 +230,7 @@ ILLI AI is available under the [MIT License](LICENSE).
 - [Portfolio](https://github.com/Farhanillahiclass/farhan-ai-engineering-portfolio)
 - [YouTube](https://www.youtube.com/@FarhanMRSDeveloper)
 - [Watch project demo](https://youtu.be/vnCPb6D8FA0)
+
+- [MRS team profile](https://mrsplatform.tech/team/muhammad-farhan/)
+- [Kaggle profile](https://www.kaggle.com/muhammadfarhanmrs)
+- [MRS official LinkedIn](https://www.linkedin.com/company/mrs-official/)
