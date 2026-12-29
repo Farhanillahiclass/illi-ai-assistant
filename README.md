@@ -1,4 +1,8 @@
+<p align="center"><img src="./portfolio-visuals/hero.svg" alt="ILLI AI — Offline-First Personal Assistant isometric project banner" width="100%"></p>
+
 # ILLI AI 1.2.8
+
+<p align="center"><a href="https://github.com/Farhanillahiclass/illi-ai-assistant/stargazers"><img src="https://img.shields.io/github/stars/Farhanillahiclass/illi-ai-assistant?style=for-the-badge&logo=github&label=Star%20this%20repo" alt="Star this repository"></a> <a href="https://github.com/Farhanillahiclass"><img src="https://img.shields.io/github/followers/Farhanillahiclass?style=for-the-badge&logo=github&label=Follow%20Farhan" alt="Follow Farhan"></a></p>
 
 **A local-first personal assistant with a Flask dashboard, productivity tools, system monitoring, knowledge features, and optional desktop integrations.**
 
@@ -204,3 +208,31 @@ See [ROADMAP.md](ROADMAP.md). Proposed features are not implemented merely becau
 ## License
 
 ILLI AI is available under the [MIT License](LICENSE).
+
+
+## Visual overview
+
+<p align="center"><img src="./portfolio-visuals/architecture.svg" alt="ILLI AI — Offline-First Personal Assistant architecture" width="100%"></p>
+<p align="center"><img src="./portfolio-visuals/project-cards.svg" alt="ILLI AI — Offline-First Personal Assistant capability cards" width="100%"></p>
+
+
+## Technology stack
+
+<img src="https://img.shields.io/badge/Python-25364a?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Flask-25364a?style=for-the-badge&logo=flask&logoColor=white" alt="Flask"> <img src="https://img.shields.io/badge/OpenCV-25364a?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"> <img src="https://img.shields.io/badge/YOLO-25364a?style=for-the-badge&logo=ultralytics&logoColor=white" alt="YOLO"> <img src="https://img.shields.io/badge/psutil-25364a?style=for-the-badge&logo=python&logoColor=white" alt="psutil"> <img src="https://img.shields.io/badge/PyPDF-25364a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="PyPDF"> <img src="https://img.shields.io/badge/pytest-25364a?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"> <img src="https://img.shields.io/badge/PyPI-25364a?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+
+
+## ⭐ Support this project
+
+[Star this repository](https://github.com/Farhanillahiclass/illi-ai-assistant/stargazers) · [Share this project](https://github.com/Farhanillahiclass/illi-ai-assistant) · [Open an issue](https://github.com/Farhanillahiclass/illi-ai-assistant/issues)
+
+## 👋 Follow & connect
+
+- [GitHub profile / Follow](https://github.com/Farhanillahiclass)
+- [LinkedIn](https://www.linkedin.com/in/muhammadfarhanmrs)
+- [Portfolio](https://github.com/Farhanillahiclass/farhan-ai-engineering-portfolio)
+- [YouTube](https://www.youtube.com/@FarhanMRSDeveloper)
+- [Watch project demo](https://youtu.be/vnCPb6D8FA0)
+
+- [MRS team profile](https://mrsplatform.tech/team/muhammad-farhan/)
+- [Kaggle profile](https://www.kaggle.com/muhammadfarhanmrs)
+- [MRS official LinkedIn](https://www.linkedin.com/company/mrs-official/)
