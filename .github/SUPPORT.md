@@ -2,7 +2,8 @@
 
 Choose the channel that best fits your request:
 
-- **Questions, ideas, suggestions, feedback, and community conversations:** join [GitHub Discussions](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions), especially [General](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/general).
+- **General questions, ideas, suggestions, feedback, and community conversations:** join [GitHub Discussions](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions), especially [General](https://github.com/Farhanillahiclass/illi-ai-assistant/discussions/categories/general).
+- **Specific usage or setup questions:** [open a Question / Help issue](https://github.com/Farhanillahiclass/illi-ai-assistant/issues/new?template=question.yml) and include your ILLI AI version, operating system, installation method, and what you have tried.
 - **Reproducible bugs:** [open a bug report](https://github.com/Farhanillahiclass/illi-ai-assistant/issues) with the steps and results needed to reproduce the problem.
 - **Installation problems:** [open an issue](https://github.com/Farhanillahiclass/illi-ai-assistant/issues) with your operating system, Python version, installation method, and relevant error text.
 - **Actionable feature requests:** [open an issue](https://github.com/Farhanillahiclass/illi-ai-assistant/issues) explaining the user problem and the outcome you would like.
