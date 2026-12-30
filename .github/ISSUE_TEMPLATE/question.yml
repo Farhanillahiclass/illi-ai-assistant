@@ -1,0 +1,87 @@
+name: Question / Help
+description: Ask for help using, configuring, or understanding ILLI AI
+title: "[Question]: "
+labels: ["question", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using ILLI AI! For open-ended conversations or general ideas, GitHub Discussions may be a better place. Use this form when you need help with a specific ILLI AI behavior or setup.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What do you need help with?
+      options:
+        - Getting started / first run
+        - Dashboard and navigation
+        - Tasks, habits, goals, notes, or memory
+        - Knowledge and PDF books
+        - System monitoring
+        - Camera and vision features
+        - Islamic tools and prayer times
+        - Research and assistant commands
+        - Windows installer / shortcuts
+        - Python package / CLI
+        - Configuration / privacy
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: illi_version
+    attributes:
+      label: ILLI AI version
+      description: Find the version in the application or run `illi-ai --check`.
+      placeholder: "1.2.8"
+    validations:
+      required: true
+  - type: input
+    id: operating_system
+    attributes:
+      label: Operating system and version
+      placeholder: "Windows 11 24H2, Ubuntu 24.04, macOS ..."
+    validations:
+      required: true
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version (if applicable)
+      placeholder: "Python 3.12.x"
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation method
+      options:
+        - Windows installer
+        - PyPI / pip
+        - Source checkout
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Explain what you are trying to do and where you need help.
+      placeholder: "I am trying to ... and I expected ..."
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried so far?
+      description: Include relevant commands or steps. Remove private paths and sensitive details.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message or screenshot
+      description: Optional. Remove tokens, passwords, personal information, and private paths.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and security
+      options:
+        - label: I have removed API keys, passwords, authentication tokens, personal information, and sensitive logs.
+          required: true
